@@ -1,7 +1,6 @@
-## Auxiliary data included in the germline dbs created with install_IMGT_germline_db()
+## 1. Introduction
 
-
-### 1. Introduction
+This document provides a brief overview of what the _auxiliary data_ is about in the context of IgBLAST/**igblastr**, why this data is important, and how the **igblastr** package handles it.
 
 The `install_IMGT_germline_db()` function in the **igblastr** package creates and installs a blast database for germline V, D, and J gene sequences downloaded from IMGT.
 
@@ -46,7 +45,7 @@ Notes:
 In the rest of this document, we will focus on the _auxiliary data_.
 
 
-### 2. Auxiliary data
+## 2. Auxiliary data
 
 This is what the _auxiliary data_ looks like:
 ```r
@@ -72,13 +71,13 @@ The important columns are `coding_frame_start` and `cdr3_end`:
 - `coding_frame_start` reports the 0-based position of the first nucleotide in the coding frame.
 - `cdr3_end` reports the 0-based position of the last nucleotide in the CDR3 region. This information is critical because it means that we know the border between the third complementarity-determining region (CDR3) and the fourth framework region (FWR4). In the rest of this document we'll refer to this border as the _CDR3/FWR4 junction_.
 
-#### Auxiliary data shipped with IgBLAST
+### Auxiliary data shipped with IgBLAST
 
 IgBLAST itself provides its own _auxiliary data_ for 5 organisms: human, mouse, rabbit, rat, and rhesus monkey. We'll refer to these organisms as _IgBLAST organisms_. Note that this data consists of `*_gl.aux` files that are shipped with IgBLAST and included in a standard IgBLAST installation.
 
 However, this data doesn't get updated on a regular basis by the NCBI folks, and can be incomplete or out-of-sync with the germline V and J alleles provided by IMGT. This is an important concern and is what motivated the inclusion of **igblastr**-generated _auxiliary data_ in the germline dbs created by `install_IMGT_germline_db()`.
 
-#### igblastr-generated auxiliary data
+### igblastr-generated auxiliary data
 
 The _auxiliary data_ included in a germline database created with `install_IMGT_germline_db()` is generated as follow:
 
@@ -105,7 +104,7 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
 
-### 3. A close look at some igblastr-generated auxiliary data
+## 3. A close look at some igblastr-generated auxiliary data
 
 In this section we take a close look at the **igblastr**-generated _auxiliary data_ included in the 5 IMGT germline databases that we installed earlier with `install_IMGT_germline_db()`.
 
@@ -113,7 +112,7 @@ Note that these databases are for _IgBLAST organisms_ which means that IgBLAST p
 
 The function we use for this is `print_J_alleles()`. See `?print_J_alleles` for more information.
 
-#### IMGT germline db for human
+### IMGT germline db for human
 
 The 35 J alleles in `IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL` are fully annotated (i.e. coding frame and CDR3/FWR4 junction are known):
 ```r
@@ -126,7 +125,7 @@ Notes:
 - 2 human J alleles from IMGT (`IGHJ5*04` and `IGKJ4*03`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
 - For these 2 alleles, the CDR3/FWR4 junction was identify with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
-#### IMGT germline db for mouse
+### IMGT germline db for mouse
 
 The 27 J alleles in `IMGT-202614-2.Mus_musculus.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -140,7 +139,7 @@ Notes:
 - For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGLJ2P*01`, the CDR3/FWR4 junction was identified with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
 
-#### IMGT germline db for rabbit
+### IMGT germline db for rabbit
 
 The 34 J alleles in `IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -151,7 +150,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Note that all 34 rabbit J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
 
-#### IMGT germline db for rat
+### IMGT germline db for rat
 
 14/15 J alleles in `IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -164,7 +163,7 @@ Notes:
 - All 15 rat J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
 - The CDR3/FWR4 junction for `IGKJ3*01` could not be identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
 
-#### IMGT germline db for rhesus monkey
+### IMGT germline db for rhesus monkey
 
 The 24 J alleles in `IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -176,7 +175,7 @@ print_J_alleles(db_name, translate=TRUE)
 Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
 
 
-### 4. sessionInfo()
+## 4. sessionInfo()
 
 ```
 > sessionInfo()
