@@ -1,7 +1,51 @@
 ## Auxiliary data included in the germline dbs created with install_IMGT_germline_db()
 
 
-All germline dbs were created with R 4.6.0 and igblastr 1.3.6, using IMGT release 202614-2.
+### Introduction
+
+The `install_IMGT_germline_db()` function in the **igblastr** package creates and installs a blast database for germline V, D, and J gene sequences downloaded from IMGT.
+
+All the germline databases below were installed by running:
+```r
+library(igblastr)
+install_IMGT_germline_db("202614-2", "Homo_sapiens", overwrite=TRUE)
+install_IMGT_germline_db("202614-2", "Mus_musculus", overwrite=TRUE)
+install_IMGT_germline_db("202614-2", "Oryctolagus_cuniculus", overwrite=TRUE)
+install_IMGT_germline_db("202614-2", "Rattus_norvegicus", overwrite=TRUE)
+install_IMGT_germline_db("202614-2", "Macaca_mulatta", overwrite=TRUE)
+```
+R 4.6.0 and **igblastr** 1.3.6 (Bioconductor 3.24) were used. See `sessionInfo()` at the end of this document for the details.
+
+Installing the 5 germline databases above should take less than a minute.
+
+To get the list of germline databases currently installed in **igblastr**'s persistent cache:
+```r
+list_germline_dbs()
+#  db_name                                            V  D  J intdata auxdata
+#  _OGRDB.human.IGH+IGK+IGL.202410                  342 31 23    TRUE    TRUE
+#  _OGRDB.human.IGH+IGK+IGL.202410.src              354 33 24    TRUE    TRUE
+#  _OGRDB.human.IGH+IGK+IGL.202605                  367 31 23    TRUE    TRUE
+#  _OGRDB.human.IGH+IGK+IGL.202605.src              379 33 24    TRUE    TRUE
+#  _OGRDB.mouse.CAST_EiJ.IGH+IGK+IGL.202603         184  9 22    TRUE    TRUE
+#  _OGRDB.mouse.LEWES_EiJ.IGH+IGK+IGL.202603        169 11 22    TRUE    TRUE
+#  _OGRDB.mouse.MSM_MsJ.IGH+IGK+IGL.202603          172  9 22    TRUE    TRUE
+#  _OGRDB.mouse.NOD_ShiLtJ.IGH+IGK+IGL.202205       149  9 22    TRUE    TRUE
+#  _OGRDB.mouse.PWD_PhJ.IGH+IGK+IGL.202410          184 10 22    TRUE    TRUE
+#  _OGRDB.rhesus_monkey.IGH+IGK+IGL.202602         2294 72 39    TRUE    TRUE
+#  IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL           730 48 35    TRUE    TRUE
+#  IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL         457 49 24    TRUE    TRUE
+#  IMGT-202614-2.Mus_musculus.IGH+IGK+IGL           865 61 27    TRUE    TRUE
+#  IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL  148 11 34    TRUE    TRUE
+#  IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL      403 37 15    TRUE    TRUE
+```
+Notes:
+- The `_OGRDB.*` databases are `built-in` databases i.e. they are shipped with the **igblastr** package and therefore always present.
+- The `V`, `D`, and `J` columns indicate the number of germline gene alleles stored in the database for each germline gene region.
+- The `intdata` and `auxdata` columns indicate whether a database includes its own annotations for the germline V alleles (`intdata`) and germline J alleles (`auxdata`). These annotations consist of reporting the coding start position and FWR/CDR boundaries on the V and J sequences. When analyzing BCR or TCR sequences with IgBLAST, the latter needs access to this information in order to annotate the former. In IgBLAST's terminology, the annotations for the germline V and J alleles are called _internal data_ and _auxiliary data_, respectively. As you can see, all the germline databases above include these annotations. More on the _auxiliary data_ below.
+
+
+### Auxiliary data
+
 
 
 ### IMGT germline db for human
