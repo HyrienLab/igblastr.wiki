@@ -161,7 +161,7 @@ The 24 J alleles in `IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL` are fully annotat
 Note that all 24 alleles are also annotated in the auxiliary data shipped with IgBLAST.
 
 
-### sessionInfo()
+### 4. sessionInfo()
 
 ```
 > sessionInfo()
