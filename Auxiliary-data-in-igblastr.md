@@ -39,7 +39,7 @@ list_germline_dbs()
 #  IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL      403 37 15    TRUE    TRUE
 ```
 Notes:
-- The `_OGRDB.*` databases are `built-in` databases i.e. they are shipped with the **igblastr** package and therefore always present.
+- The `_OGRDB.*` databases are _built-in_ databases i.e. they are shipped with the **igblastr** package and therefore always present.
 - The `V`, `D`, and `J` columns indicate the number of germline gene alleles stored in the database for each germline gene region.
 - The `intdata` and `auxdata` columns indicate whether a database includes its own annotations for the germline V alleles (`intdata`) and germline J alleles (`auxdata`). These annotations consist of reporting the coding frame start position and FWR/CDR boundaries on the V and J sequences. When analyzing BCR or TCR sequences with IgBLAST, the latter needs access to this information in order to annotate the former. In IgBLAST's terminology, the annotations for the germline V and J alleles are called _internal data_ and _auxiliary data_, respectively. As you can see, all the germline databases above include these annotations.
 
@@ -70,7 +70,7 @@ load_auxdata("IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL")
 ```
 The important columns are `coding_frame_start` and `cdr3_end`:
 - `coding_frame_start` reports the 0-based position of the first nucleotide in the coding frame.
-- `cdr3_end` reports the 0-based position of the last nucleotide in the CDR3 region. This information is critical because it means that we know the border between the third complementarity-determining region (CDR3) and the fourth framework region (FWR4). In the rest of this document we'll refer to this border as the CDR3/FWR4 junction.
+- `cdr3_end` reports the 0-based position of the last nucleotide in the CDR3 region. This information is critical because it means that we know the border between the third complementarity-determining region (CDR3) and the fourth framework region (FWR4). In the rest of this document we'll refer to this border as the _CDR3/FWR4 junction_.
 
 #### Auxiliary data shipped with IgBLAST
 
