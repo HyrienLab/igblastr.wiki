@@ -100,6 +100,10 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 
      See `?infer_cdr3_ends_via_fwr4_comparisons` for more information.
 
+4. Last but not least: the **igblastr**-generated _auxiliary data_ is compared with the _auxiliary data_ shipped with IgBLAST (for the J alleles that are annotated in both), and an error is raised if they disagree.
+
+The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
+
 
 ### 3. A close look at some igblastr-generated auxiliary data
 
