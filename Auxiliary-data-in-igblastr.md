@@ -69,7 +69,7 @@ load_auxdata("IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL")
 ```
 The important columns are `coding_frame_start` and `cdr3_end`:
 - `coding_frame_start` reports the 0-based position of the first nucleotide in the coding frame.
-- `cdr3_end` reports the 0-based position of the last nucleotide in the CDR3 region. This information is critical because it means that we know the border between the third complementarity-determining region (CDR3) and the fourth framework region (FWR4). In the rest of this document we'll refer to this border as the _CDR3/FWR4 junction_.
+- `cdr3_end` reports the 0-based position of the last nucleotide in the CDR3 region. Having access to this information is critical because it means that the border between the third complementarity-determining region (CDR3) and the fourth framework region (FWR4) is known. In the rest of this document we'll refer to this border as the _CDR3/FWR4 junction_.
 
 ### Auxiliary data shipped with IgBLAST
 
