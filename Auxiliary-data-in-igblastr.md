@@ -116,8 +116,11 @@ The function we use for this is `print_J_alleles()`. See `?print_J_alleles` for 
 #### IMGT germline db for human
 
 The 35 J alleles in `IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL` are fully annotated (i.e. coding frame and CDR3/FWR4 junction are known):
-
-<img width="700" height="781" alt="IMGT_human_J_alleles" src="https://github.com/user-attachments/assets/eb861e6a-6b4c-4357-9ea0-8abadbce70e3" />
+```r
+db_name <- "IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL"
+print_J_alleles(db_name, translate=TRUE)
+```
+<img width="640" height="664" alt="human_reduced2" src="https://github.com/user-attachments/assets/05394a8a-6481-4286-be6f-b8b047d8957c" />
 
 Notes:
 - 2 alleles (`IGHJ5*04` and `IGKJ4*03`) are not annotated in the auxiliary data shipped with IgBLAST.
@@ -126,8 +129,11 @@ Notes:
 #### IMGT germline db for mouse
 
 The 27 J alleles in `IMGT-202614-2.Mus_musculus.IGH+IGK+IGL` are fully annotated:
-
-<img width="700" height="629" alt="IMGT_mouse_J_alleles" src="https://github.com/user-attachments/assets/d3d2a5d7-a800-4c22-993b-29bdc529aa9c" />
+```r
+db_name <- "IMGT-202614-2.Mus_musculus.IGH+IGK+IGL"
+print_J_alleles(db_name, translate=TRUE)
+```
+<img width="640" height="526" alt="mouse_reduced2" src="https://github.com/user-attachments/assets/5fb5161e-6f89-4854-941f-7f7f274a018f" />
 
 Notes:
 - 3 alleles (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the auxiliary data shipped with IgBLAST.
@@ -137,16 +143,22 @@ Notes:
 #### IMGT germline db for rabbit
 
 The 34 J alleles in `IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL` are fully annotated:
-
-<img width="700" height="761" alt="IMGT_rabbit_J_alleles" src="https://github.com/user-attachments/assets/f766b038-a974-4132-b5b0-65343a28ea0b" />
+```r
+db_name <- "IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL"
+print_J_alleles(db_name, translate=TRUE)
+```
+<img width="640" height="648" alt="rabbit_reduced2" src="https://github.com/user-attachments/assets/f5387192-29da-4058-b821-d8edf51a2367" />
 
 Note that all 34 alleles are also annotated in the auxiliary data shipped with IgBLAST.
 
 #### IMGT germline db for rat
 
 14/15 J alleles in `IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL` are fully annotated:
-
-<img width="700" height="408" alt="IMGT_rat_J_alleles" src="https://github.com/user-attachments/assets/be3706e0-a5b0-406a-ba96-8b58d170c54d" />
+```r
+db_name <- "IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL"
+print_J_alleles(db_name, translate=TRUE)
+```
+<img width="640" height="320" alt="rat_reduced2" src="https://github.com/user-attachments/assets/9c769d05-898e-49d6-a9e7-6d72e667e5d3" />
 
 Notes:
 - All 15 alleles are also annotated in the auxiliary data shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
@@ -155,8 +167,11 @@ Notes:
 #### IMGT germline db for rhesus monkey
 
 The 24 J alleles in `IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL` are fully annotated:
-
-<img width="700" height="575" alt="IMGT_rhesus_monkey_J_alleles" src="https://github.com/user-attachments/assets/54a143c5-704e-47ac-ac2f-6cd484832ac9" />
+```r
+db_name <- "IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL"
+print_J_alleles(db_name, translate=TRUE)
+```
+<img width="640" height="467" alt="rhesus_monkey_reduced2" src="https://github.com/user-attachments/assets/bc1f75a5-a91a-49a5-91da-8887b376a66d" />
 
 Note that all 24 alleles are also annotated in the auxiliary data shipped with IgBLAST.
 
