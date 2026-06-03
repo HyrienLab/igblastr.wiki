@@ -106,11 +106,9 @@ The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
 ## 3. A close look at some igblastr-generated auxiliary data
 
-In this section we take a close look at the **igblastr**-generated _auxiliary data_ included in the 5 IMGT germline databases that we installed earlier with `install_IMGT_germline_db()`.
+In this section we are going to take a close look at the **igblastr**-generated _auxiliary data_ included in the 5 IMGT germline databases that we installed earlier with `install_IMGT_germline_db()`. The function we will use for this is `print_J_alleles()`. See `?print_J_alleles` for more information.
 
-Note that these databases are for _IgBLAST organisms_ which means that IgBLAST provides its own _auxiliary data_ for them.
-
-The function we use for this is `print_J_alleles()`. See `?print_J_alleles` for more information.
+Note that these databases are for _IgBLAST organisms_. This means that IgBLAST provides its own _auxiliary data_ for them. The `also_in_IgBlast_auxdata` column displayed by `print_J_alleles()` indicates whether an allele is also annotated in the _auxiliary data_ shipped with IgBLAST or not.
 
 ### IMGT germline db for human
 
