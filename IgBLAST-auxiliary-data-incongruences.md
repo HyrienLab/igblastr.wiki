@@ -13,7 +13,7 @@ However, this is not the case for the following germline J gene alleles:
 - human `TRAJ31*01`
 - mouse `TRAJ21*02`, `TRAJ24*02`, and `TRDJ2*02`
 
-#### Human `TRAJ31*01`
+#### 2.1 Human `TRAJ31*01`
 
 For human allele `TRAJ31*01`, `human_gl.aux` reports:
 ```
@@ -32,7 +32,7 @@ Knowing the nucelotide sequence of the allele would help disambiguate. However, 
 
 We were not able to find any reliable information about this allele either.
 
-#### Mouse `TRAJ21*02`, `TRAJ24*02`, and `TRDJ2*02`
+#### 2.2 Mouse `TRAJ21*02`, `TRAJ24*02`, and `TRDJ2*02`
 
 For mouse alleles `TRAJ21*02`, `TRAJ24*02`, and `TRDJ2*02`, `mouse_gl.aux` reports:
 ```
