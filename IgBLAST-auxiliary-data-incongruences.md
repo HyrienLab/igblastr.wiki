@@ -51,7 +51,7 @@ The corresponding values for "(`CDR3_stop` - `first_coding_frame_start`) modulo 
 
 These alleles are part of the set of mouse TR alleles available at IMGT/V-QUEST. The FASTA files containing the nucleotide sequences for these alleles are [here](https://www.imgt.org/download/V-QUEST/IMGT_V-QUEST_reference_directory/Mus_musculus/TR/). The header lines in these files contain 15 fields that provide various information about each allele. The 8th field is the "codon start" which is the 1-based equivalent of `first_coding_frame_start`.
 
-The "codon start" reported in the IMGT FASTA header lines for `TRAJ21*02`, `TRAJ24*02`, and `TRDJ2*02` is:
+The "codon start" reported in the IMGT FASTA header lines is:
 - 1 for `TRAJ21*02`
 - 3 for `TRAJ24*02`
 - 1 for `TRDJ2*02`
