@@ -84,7 +84,7 @@ Note that we added the `allele_length` column above which contains the length of
 
 **Suggested fix:**
 
-The "codon start" reported in the IMGT FASTA header lines for these alleles is in agreement with the `first_coding_frame_start` value in `mouse_gl.aux`. So since `first_coding_frame_start` and `allele_length` are both coming from IMGT, they reflect the truth. 
+The "codon start" reported in the IMGT FASTA header lines for these alleles is in agreement with the `first_coding_frame_start` value in `mouse_gl.aux`. So since `first_coding_frame_start` and `allele_length` are both coming from IMGT, we consider them to be the truth. 
 
 This means that `extra_bps` should be corrected as follow:
 - 1 for `TRAJ31*02`
