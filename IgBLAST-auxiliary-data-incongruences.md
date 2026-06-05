@@ -80,7 +80,7 @@ For these alleles we have:
    TRAJ45*02                          1           1              55
    TRAJ59*01                          0           1              62
 ```
-Note that I added the `allele_length` column above which contains the length of the allele sequences provided by IMGT.
+Note that we added the `allele_length` column above which contains the length of the allele sequences provided by IMGT.
 
 **Suggested fix:**
 
