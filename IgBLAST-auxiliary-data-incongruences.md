@@ -7,9 +7,9 @@ When possible, we suggest a possible fix, but note that we have no authority in 
 
 ### 2. Incompatible "first coding frame start" / "CDR3 stop" combination
 
-The "first coding frame start" and "CDR3 stop" fields in a `*_gl.aux` file (2nd and 4th field) are both 0-based positions. The latter should always be the position of the 3rd nucleotide in a codon. This means that the difference between the latter and the former is expected to be 2 modulo 3.
+The "first coding frame start" and "CDR3 stop" fields in a `*_gl.aux` file (2nd and 4th field) are both 0-based positions. The latter should always be the position of the 3rd nucleotide in a codon. This means that the difference between the latter and the former should always be 2 modulo 3.
 
-However this is not the case for the following germline J gene alleles:
+However, this is not the case for the following germline J gene alleles:
 - human `TRAJ31*01`
 - mouse `TRAJ21*02`, `TRAJ24*02`, and `TRDJ2*02`
 
@@ -70,7 +70,7 @@ Some germline J gene alleles have a "first coding frame start" (2nd field) and "
 
 More precisely, subtracting the "first coding frame start" and "extra bps beyond J coding end" values from the sequence length gives the length of the coding frame (in nb of nucleotides). This should always be a multiple of 3.
 
-However this is not the case for mouse germline J gene alleles `TRAJ31*02`, `TRAJ32*02`, `TRAJ45*02`, and `TRAJ59*01`.
+However, this is not the case for mouse germline J gene alleles `TRAJ31*02`, `TRAJ32*02`, `TRAJ45*02`, and `TRAJ59*01`.
 
 For these alleles we have:
 ```
