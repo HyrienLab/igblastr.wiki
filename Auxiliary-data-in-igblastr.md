@@ -106,7 +106,7 @@ The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
 ## 3. A close look at some igblastr-generated auxiliary data
 
-### Auxiliary data included in the IMGT germline databases for IgBLAST organisms
+### 3.1 Auxiliary data included in the IMGT germline databases for IgBLAST organisms
 
 In this section we are going to take a close look at the **igblastr**-generated _auxiliary data_ included in the 5 IMGT germline databases that we installed earlier with `install_IMGT_germline_db()`. The function we will use for this is `print_J_alleles()`. See `?print_J_alleles` for more information.
 
@@ -174,7 +174,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
 
-### Auxiliary data included in the IMGT germline databases for non-IgBLAST organisms
+### 3.2 Auxiliary data included in the IMGT germline databases for non-IgBLAST organisms
 
 `install_IMGT_germline_db()` supports non-IgBLAST organisms. Since IgBLAST provides no _auxiliary data_ for these organisms, the function generates the entirety of the _auxiliary data_ that gets included in the germline db. Note that, in this case, `print_J_alleles()` does not display the `also_in_IgBLAST_auxdata` column (it would contain `FALSE` for all the alleles).
 
