@@ -131,6 +131,7 @@ db_name <- "IMGT-202614-2.Mus_musculus.IGH+IGK+IGL"
 print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="640" height="526" alt="mouse_reduced2" src="https://github.com/user-attachments/assets/5fb5161e-6f89-4854-941f-7f7f274a018f" />
+<img width="640" height="606" alt="mouse_reduced3" src="https://github.com/user-attachments/assets/c26f82c8-494a-4261-9725-808dfde0ac34" />
 
 Notes:
 - 3 mouse J alleles from IMGT (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
