@@ -155,7 +155,7 @@ Note that all 34 rabbit J alleles from IMGT are also annotated in the _auxiliary
 db_name <- "IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL"
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="640" height="320" alt="rat_reduced2" src="https://github.com/user-attachments/assets/9c769d05-898e-49d6-a9e7-6d72e667e5d3" />
+<img width="570" height="325" alt="rat_reduced4" src="https://github.com/user-attachments/assets/be7aaf98-5934-49d8-b130-4bf900f90805" />
 
 Notes:
 - All 15 rat J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
@@ -168,7 +168,7 @@ The 24 J alleles in `IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL` are fully annotat
 db_name <- "IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL"
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="640" height="467" alt="rhesus_monkey_reduced2" src="https://github.com/user-attachments/assets/bc1f75a5-a91a-49a5-91da-8887b376a66d" />
+<img width="570" height="484" alt="rhesus_monkey_reduced4" src="https://github.com/user-attachments/assets/b867e555-a34b-49d4-8a00-4b0bdbbe7335" />
 
 Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
 
