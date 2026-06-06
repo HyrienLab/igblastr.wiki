@@ -257,6 +257,10 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="485" alt="rainbow_trout_reduced4" src="https://github.com/user-attachments/assets/9eac8f92-a82e-49c9-bd48-56235de1facd" />
 
+Notes:
+- IMGT only provides alleles for the IGH locus (heavy chain).
+- For all 26 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+
 #### IMGT germline db for Ornithorhynchus anatinus (platypus)
 
 ```r
@@ -264,6 +268,10 @@ db_name <- install_IMGT_germline_db("202614-2", "Ornithorhynchus_anatinus")
 print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="215" alt="platypus_reduced4" src="https://github.com/user-attachments/assets/c0e08490-3bc7-44e3-bf46-dab1f7961362" />
+
+Notes:
+- IMGT only provides alleles for the IGH locus (heavy chain).
+- For all 11 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Pongo pygmaeus (orangutan)
 
@@ -273,6 +281,10 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="485" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/9a53301c-1417-428d-94ff-49f7c7bdcf62" />
 
+Notes:
+- For `IGHJ4*01`, `IGHJ9*01`, and `IGHJ9*02`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+- For all other 21 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+
 #### IMGT germline db for Salmo salar (atlantic salmon)
 
 ```r
@@ -281,6 +293,11 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="431" alt="atlantic_salmon_reduced4" src="https://github.com/user-attachments/assets/230820d0-cb42-46db-8e2b-473249879fcc" />
 
+Notes:
+- IMGT only provides alleles for the IGH locus (heavy chain).
+- Except for allele `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- For `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+
 #### IMGT germline db for Sus scrofa (pig)
 
 ```r
@@ -288,6 +305,8 @@ db_name <- install_IMGT_germline_db("202614-2", "Sus_scrofa")
 print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="394" alt="pig_reduced4" src="https://github.com/user-attachments/assets/f6afb7df-cdff-48d8-8b7a-454012f0a753" />
+
+Notes that, for all 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 
 ## 4. sessionInfo()
