@@ -279,7 +279,7 @@ Notes:
 db_name <- install_IMGT_germline_db("202614-2", "Pongo_pygmaeus")
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="570" height="485" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/9a53301c-1417-428d-94ff-49f7c7bdcf62" />
+<img width="570" height="486" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/013b421a-a735-4cb6-94d2-6e4df34d6795" />
 
 Notes:
 - For `IGHJ4*01`, `IGHJ9*01`, and `IGHJ9*02`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
@@ -304,7 +304,7 @@ Notes:
 db_name <- install_IMGT_germline_db("202614-2", "Sus_scrofa")
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="570" height="394" alt="pig_reduced4" src="https://github.com/user-attachments/assets/f6afb7df-cdff-48d8-8b7a-454012f0a753" />
+<img width="570" height="396" alt="pig_reduced4" src="https://github.com/user-attachments/assets/2d70cbdd-1a7f-41c4-9ea6-75f4e19a8e2d" />
 
 Notes that, for all 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
