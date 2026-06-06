@@ -130,7 +130,6 @@ The 27 J alleles in `IMGT-202614-2.Mus_musculus.IGH+IGK+IGL` are fully annotated
 db_name <- "IMGT-202614-2.Mus_musculus.IGH+IGK+IGL"
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="640" height="526" alt="mouse_reduced2" src="https://github.com/user-attachments/assets/5fb5161e-6f89-4854-941f-7f7f274a018f" />
 <img width="570" height="541" alt="mouse_reduced4" src="https://github.com/user-attachments/assets/2d7a40e3-d7f0-405c-8c10-709ebbcdbc70" />
 
 
