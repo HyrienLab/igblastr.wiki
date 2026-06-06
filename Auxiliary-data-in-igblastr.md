@@ -7,11 +7,11 @@ The `install_IMGT_germline_db()` function in the **igblastr** package creates an
 All the germline databases below were installed by running:
 ```r
 library(igblastr)
-install_IMGT_germline_db("202614-2", "Homo_sapiens", overwrite=TRUE)
-install_IMGT_germline_db("202614-2", "Mus_musculus", overwrite=TRUE)
-install_IMGT_germline_db("202614-2", "Oryctolagus_cuniculus", overwrite=TRUE)
-install_IMGT_germline_db("202614-2", "Rattus_norvegicus", overwrite=TRUE)
-install_IMGT_germline_db("202614-2", "Macaca_mulatta", overwrite=TRUE)
+install_IMGT_germline_db("202614-2", "Homo_sapiens")
+install_IMGT_germline_db("202614-2", "Mus_musculus")
+install_IMGT_germline_db("202614-2", "Oryctolagus_cuniculus")
+install_IMGT_germline_db("202614-2", "Rattus_norvegicus")
+install_IMGT_germline_db("202614-2", "Macaca_mulatta")
 ```
 R 4.6.0 and **igblastr** 1.3.6 (Bioconductor 3.24) were used. See `sessionInfo()` at the end of this document for the details.
 
@@ -136,8 +136,8 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - 3 mouse J alleles from IMGT (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
-- For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
-- For `IGLJ2P*01`, the CDR3/FWR4 junction was identified with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
+- For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- For `IGLJ2P*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
 
 #### IMGT germline db for rabbit
 
@@ -161,7 +161,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - All 15 rat J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
-- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
 
 #### IMGT germline db for rhesus monkey
 
@@ -176,50 +176,98 @@ Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _au
 
 ### Auxiliary data included in the IMGT germline databases for non-IgBLAST organisms
 
-`install_IMGT_germline_db()` supports non-IgBLAST organisms. Since IgBLAST provides no _auxiliary data_ for these organisms, the function generates the entirety of the _auxiliary data_ that gets included in the germline db. In this case, `print_J_alleles()` does not display the `also_in_IgBLAST_auxdata` column (it would contain `FALSE` for all the alleles).
+`install_IMGT_germline_db()` supports non-IgBLAST organisms. Since IgBLAST provides no _auxiliary data_ for these organisms, the function generates the entirety of the _auxiliary data_ that gets included in the germline db. Note that, in this case, `print_J_alleles()` does not display the `also_in_IgBLAST_auxdata` column (it would contain `FALSE` for all the alleles).
 
 #### IMGT germline db for Canis lupus familiaris (dog)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Canis lupus familiaris")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="413" alt="dog_reduced4" src="https://github.com/user-attachments/assets/bd6d4925-ad84-413e-87df-b543ddeca010" />
+
+Notes:
+- Except for allele `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- For `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
 
 #### IMGT germline db for Equus caballus (horse)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Equus_caballus")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="323" alt="horse_reduced4" src="https://github.com/user-attachments/assets/e2ff600c-f433-4610-b646-b76f1f8c1d22" />
 
 #### IMGT germline db for Gorilla gorilla gorilla
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Gorilla_gorilla_gorilla")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="521" alt="gorilla_reduced4" src="https://github.com/user-attachments/assets/a0fea18e-a85e-442f-8b52-f39208be52a8" />
 
 #### IMGT germline db for Lemur catta (ring-tailed lemur)
 
-<img width="699" height="594" alt="ring_tailed_lemur_reduced4" src="https://github.com/user-attachments/assets/568901d7-7027-4c5a-b2b7-8884809a8b3d" />
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Lemur_catta")
+print_J_alleles(db_name, translate=TRUE)
+```
+<img width="570" height="485" alt="ring_tailed_lemur_reduced4" src="https://github.com/user-attachments/assets/0c6b2e05-6a10-4893-a2cd-5920ea92ede5" />
 
 #### IMGT germline db for Macaca fascicularis (crab-eating macaque)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Macaca_fascicularis")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="145" alt="crab_eating_macaque_reduced4" src="https://github.com/user-attachments/assets/9833f729-5c63-40b0-976d-f8fbd0bf8263" />
 
 #### IMGT germline db for Mustela putorius furo (ferret)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Mustela_putorius_furo")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="432" alt="ferret_reduced4" src="https://github.com/user-attachments/assets/806068f5-6f80-402a-b8c8-00e9e73554ff" />
 
 #### IMGT germline db for Oncorhynchus mykiss (rainbow trout)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Oncorhynchus_mykiss")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="485" alt="rainbow_trout_reduced4" src="https://github.com/user-attachments/assets/9eac8f92-a82e-49c9-bd48-56235de1facd" />
 
 #### IMGT germline db for Ornithorhynchus anatinus (platypus)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Ornithorhynchus_anatinus")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="215" alt="platypus_reduced4" src="https://github.com/user-attachments/assets/c0e08490-3bc7-44e3-bf46-dab1f7961362" />
 
 #### IMGT germline db for Pongo pygmaeus (orangutan)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Pongo_pygmaeus")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="485" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/9a53301c-1417-428d-94ff-49f7c7bdcf62" />
 
 #### IMGT germline db for Salmo salar (atlantic salmon)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Salmo_salar")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="431" alt="atlantic_salmon_reduced4" src="https://github.com/user-attachments/assets/230820d0-cb42-46db-8e2b-473249879fcc" />
 
 #### IMGT germline db for Sus scrofa (pig)
 
+```r
+db_name <- install_IMGT_germline_db("202614-2", "Sus_scrofa")
+print_J_alleles(db_name, translate=TRUE)
+```
 <img width="570" height="394" alt="pig_reduced4" src="https://github.com/user-attachments/assets/f6afb7df-cdff-48d8-8b7a-454012f0a753" />
 
 
