@@ -132,7 +132,6 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="541" alt="mouse_reduced4" src="https://github.com/user-attachments/assets/2d7a40e3-d7f0-405c-8c10-709ebbcdbc70" />
 
-
 Notes:
 - 3 mouse J alleles from IMGT (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
 - For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
@@ -145,7 +144,7 @@ The 34 J alleles in `IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL` are fully 
 db_name <- "IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL"
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="640" height="648" alt="rabbit_reduced2" src="https://github.com/user-attachments/assets/f5387192-29da-4058-b821-d8edf51a2367" />
+<img width="570" height="665" alt="rabbit_reduced4" src="https://github.com/user-attachments/assets/4cffa9c5-07a0-4eea-8c68-6949b288de6c" />
 
 Note that all 34 rabbit J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
 
