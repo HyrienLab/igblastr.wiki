@@ -176,7 +176,32 @@ Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _au
 
 ### 3.2 Auxiliary data included in the IMGT germline databases for non-IgBLAST organisms
 
-`install_IMGT_germline_db()` supports non-IgBLAST organisms. Since IgBLAST provides no _auxiliary data_ for these organisms, the function generates the entirety of the _auxiliary data_ that gets included in the germline db. Note that, in this case, `print_J_alleles()` does not display the `also_in_IgBLAST_auxdata` column (it would contain `FALSE` for all the alleles).
+In this section we're going to use `install_IMGT_germline_db()` on some of the non-IgBLAST organisms available at IMGT.
+
+The organisms available in IMGT release 202614-2 are:
+```r
+list_IMGT_organisms("202614-2")
+#  [1] "Aotus_nancymaae"          "Bos_taurus"              
+#  [3] "Camelus_dromedarius"      "Canis_lupus_familiaris"  
+#  [5] "Capra_hircus"             "Chondrichthyes"          
+#  [7] "Danio_rerio"              "Equus_caballus"          
+#  [9] "Felis_catus"              "Gadus_morhua"            
+# [11] "Gallus_gallus"            "Gorilla_gorilla_gorilla" 
+# [13] "Heterocephalus_glaber"    "Homo_sapiens"            
+# [15] "Ictalurus_punctatus"      "Lemur_catta"             
+# [17] "Macaca_fascicularis"      "Macaca_mulatta"          
+# [19] "Mus_musculus"             "Mus_musculus_C57BL6J"    
+# [21] "Mustela_putorius_furo"    "Neogale_vison"           
+# [23] "Nonhuman_primates"        "Oncorhynchus_mykiss"     
+# [25] "Ornithorhynchus_anatinus" "Oryctolagus_cuniculus"   
+# [27] "Ovis_aries"               "Pan_troglodytes"         
+# [29] "Pongo_abelii"             "Pongo_pygmaeus"          
+# [31] "Rattus_norvegicus"        "Salmo_salar"             
+# [33] "Sus_scrofa"               "Teleostei"               
+# [35] "Tursiops_truncatus"       "Vicugna_pacos"           
+```
+
+Since IgBLAST provides no _auxiliary data_ for these organisms, `install_IMGT_germline_db()` will generate the entirety of the _auxiliary data_ that gets included in the germline db. Note that, in this case, `print_J_alleles()` does not display the `also_in_IgBLAST_auxdata` column (it would contain `FALSE` for all the alleles).
 
 #### IMGT germline db for Canis lupus familiaris (dog)
 
