@@ -117,7 +117,7 @@ The 35 J alleles in `IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL` are fully annotated
 db_name <- "IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL"
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="640" height="664" alt="human_reduced2" src="https://github.com/user-attachments/assets/05394a8a-6481-4286-be6f-b8b047d8957c" />
+<img width="570" height="683" alt="human_reduced4" src="https://github.com/user-attachments/assets/7751092a-2cd2-4a52-9d00-270f39336626" />
 
 Notes:
 - 2 human J alleles from IMGT (`IGHJ5*04` and `IGKJ4*03`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
