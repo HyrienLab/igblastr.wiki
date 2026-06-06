@@ -161,7 +161,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - All 15 rat J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
-- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
 
 #### IMGT germline db for rhesus monkey
 
@@ -221,6 +221,10 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="485" alt="ring_tailed_lemur_reduced4" src="https://github.com/user-attachments/assets/0c6b2e05-6a10-4893-a2cd-5920ea92ede5" />
 
+Notes:
+- Except for alleles `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- For `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+
 #### IMGT germline db for Macaca fascicularis (crab-eating macaque)
 
 ```r
@@ -229,6 +233,10 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="145" alt="crab_eating_macaque_reduced4" src="https://github.com/user-attachments/assets/9833f729-5c63-40b0-976d-f8fbd0bf8263" />
 
+Notes:
+- IMGT only provides alleles for the IGH locus (heavy chain).
+- For all 7 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+
 #### IMGT germline db for Mustela putorius furo (ferret)
 
 ```r
@@ -236,6 +244,10 @@ db_name <- install_IMGT_germline_db("202614-2", "Mustela_putorius_furo")
 print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="432" alt="ferret_reduced4" src="https://github.com/user-attachments/assets/806068f5-6f80-402a-b8c8-00e9e73554ff" />
+
+Notes:
+- For `IGKJ2*01` and `IGLJ8*01`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+- For all other 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Oncorhynchus mykiss (rainbow trout)
 
