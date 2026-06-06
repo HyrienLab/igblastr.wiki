@@ -198,6 +198,11 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="323" alt="horse_reduced4" src="https://github.com/user-attachments/assets/e2ff600c-f433-4610-b646-b76f1f8c1d22" />
 
+Notes:
+- IMGT provides no J alleles for the IGL locus.
+- Except for allele `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- For `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
+
 #### IMGT germline db for Gorilla gorilla gorilla
 
 ```r
@@ -205,6 +210,8 @@ db_name <- install_IMGT_germline_db("202614-2", "Gorilla_gorilla_gorilla")
 print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="521" alt="gorilla_reduced4" src="https://github.com/user-attachments/assets/a0fea18e-a85e-442f-8b52-f39208be52a8" />
+
+Notes that, for all 26 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Lemur catta (ring-tailed lemur)
 
