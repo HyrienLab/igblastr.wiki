@@ -106,11 +106,13 @@ The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
 ## 3. A close look at some igblastr-generated auxiliary data
 
+### Auxiliary data included in the IMGT germline databases for IgBLAST organisms
+
 In this section we are going to take a close look at the **igblastr**-generated _auxiliary data_ included in the 5 IMGT germline databases that we installed earlier with `install_IMGT_germline_db()`. The function we will use for this is `print_J_alleles()`. See `?print_J_alleles` for more information.
 
 Note that these databases are for _IgBLAST organisms_. This means that IgBLAST provides its own _auxiliary data_ for them. The `also_in_IgBLAST_auxdata` column displayed by `print_J_alleles()` indicates whether an allele is also annotated in the _auxiliary data_ shipped with IgBLAST or not.
 
-### IMGT germline db for human
+#### IMGT germline db for human
 
 The 35 J alleles in `IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL` are fully annotated (i.e. coding frame and CDR3/FWR4 junction are known):
 ```r
@@ -123,7 +125,7 @@ Notes:
 - 2 human J alleles from IMGT (`IGHJ5*04` and `IGKJ4*03`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
 - For these 2 alleles, the CDR3/FWR4 junction was identify with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
-### IMGT germline db for mouse
+#### IMGT germline db for mouse
 
 The 27 J alleles in `IMGT-202614-2.Mus_musculus.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -137,7 +139,7 @@ Notes:
 - For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGLJ2P*01`, the CDR3/FWR4 junction was identified with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
 
-### IMGT germline db for rabbit
+#### IMGT germline db for rabbit
 
 The 34 J alleles in `IMGT-202614-2.Oryctolagus_cuniculus.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -148,7 +150,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Note that all 34 rabbit J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
 
-### IMGT germline db for rat
+#### IMGT germline db for rat
 
 14/15 J alleles in `IMGT-202614-2.Rattus_norvegicus.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -161,7 +163,7 @@ Notes:
 - All 15 rat J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
 - The CDR3/FWR4 junction for `IGKJ3*01` could not be identified with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor with `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
 
-### IMGT germline db for rhesus monkey
+#### IMGT germline db for rhesus monkey
 
 The 24 J alleles in `IMGT-202614-2.Macaca_mulatta.IGH+IGK+IGL` are fully annotated:
 ```r
@@ -171,6 +173,54 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="484" alt="rhesus_monkey_reduced4" src="https://github.com/user-attachments/assets/b867e555-a34b-49d4-8a00-4b0bdbbe7335" />
 
 Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
+
+### Auxiliary data included in the IMGT germline databases for non-IgBLAST organisms
+
+`install_IMGT_germline_db()` supports non-IgBLAST organisms. Since IgBLAST provides no _auxiliary data_ for these organisms, the function generates the entirety of the _auxiliary data_ that gets included in the germline db. In this case, `print_J_alleles()` does not display the `also_in_IgBLAST_auxdata` column (it would contain `FALSE` for all the alleles).
+
+#### IMGT germline db for Canis lupus familiaris (dog)
+
+<img width="570" height="413" alt="dog_reduced4" src="https://github.com/user-attachments/assets/bd6d4925-ad84-413e-87df-b543ddeca010" />
+
+#### IMGT germline db for Equus caballus (horse)
+
+<img width="570" height="323" alt="horse_reduced4" src="https://github.com/user-attachments/assets/e2ff600c-f433-4610-b646-b76f1f8c1d22" />
+
+#### IMGT germline db for Gorilla gorilla gorilla
+
+<img width="570" height="521" alt="gorilla_reduced4" src="https://github.com/user-attachments/assets/a0fea18e-a85e-442f-8b52-f39208be52a8" />
+
+#### IMGT germline db for Lemur catta (ring-tailed lemur)
+
+<img width="699" height="594" alt="ring_tailed_lemur_reduced4" src="https://github.com/user-attachments/assets/568901d7-7027-4c5a-b2b7-8884809a8b3d" />
+
+#### IMGT germline db for Macaca fascicularis (crab-eating macaque)
+
+<img width="570" height="145" alt="crab_eating_macaque_reduced4" src="https://github.com/user-attachments/assets/9833f729-5c63-40b0-976d-f8fbd0bf8263" />
+
+#### IMGT germline db for Mustela putorius furo (ferret)
+
+<img width="570" height="432" alt="ferret_reduced4" src="https://github.com/user-attachments/assets/806068f5-6f80-402a-b8c8-00e9e73554ff" />
+
+#### IMGT germline db for Oncorhynchus mykiss (rainbow trout)
+
+<img width="570" height="485" alt="rainbow_trout_reduced4" src="https://github.com/user-attachments/assets/9eac8f92-a82e-49c9-bd48-56235de1facd" />
+
+#### IMGT germline db for Ornithorhynchus anatinus (platypus)
+
+<img width="570" height="215" alt="platypus_reduced4" src="https://github.com/user-attachments/assets/c0e08490-3bc7-44e3-bf46-dab1f7961362" />
+
+#### IMGT germline db for Pongo pygmaeus (orangutan)
+
+<img width="570" height="485" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/9a53301c-1417-428d-94ff-49f7c7bdcf62" />
+
+#### IMGT germline db for Salmo salar (atlantic salmon)
+
+<img width="570" height="431" alt="atlantic_salmon_reduced4" src="https://github.com/user-attachments/assets/230820d0-cb42-46db-8e2b-473249879fcc" />
+
+#### IMGT germline db for Sus scrofa (pig)
+
+<img width="570" height="394" alt="pig_reduced4" src="https://github.com/user-attachments/assets/f6afb7df-cdff-48d8-8b7a-454012f0a753" />
 
 
 ## 4. sessionInfo()
