@@ -71,7 +71,7 @@ The important columns are `coding_frame_start` and `cdr3_end`:
 - `coding_frame_start` reports the 0-based position of the first nucleotide in the coding frame.
 - `cdr3_end` reports the 0-based position of the last nucleotide in the CDR3 region. Having access to this information is critical because it means that the border between the third complementarity-determining region (CDR3) and the fourth framework region (FWR4) is known. In the rest of this document we'll refer to this border as the _CDR3/FWR4 junction_.
 
-### Auxiliary data shipped with IgBLAST
+### IgBLAST-provided auxiliary data
 
 IgBLAST itself provides its own _auxiliary data_ for 5 organisms: human, mouse, rabbit, rat, and rhesus monkey. We'll refer to these organisms as _IgBLAST organisms_. Note that this data consists of `*_gl.aux` files that are shipped with IgBLAST and included in a standard IgBLAST installation.
 
@@ -99,7 +99,7 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 
      See `?infer_cdr3_ends_via_fwr4_comparisons` for more information.
 
-4. Last but not least: the **igblastr**-generated _auxiliary data_ is compared with the _auxiliary data_ shipped with IgBLAST (for the J alleles that are annotated in both), and an error is raised if they disagree.
+4. Last but not least: the **igblastr**-generated _auxiliary data_ is compared with the IgBLAST-provided _auxiliary data_ (for the J alleles that are annotated in both), and an error is raised if they disagree.
 
 The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
@@ -110,7 +110,7 @@ The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
 In this section we are going to take a close look at the **igblastr**-generated _auxiliary data_ included in the 5 IMGT germline databases that we installed earlier with `install_IMGT_germline_db()`. The function we will use for this is `print_J_alleles()`. See `?print_J_alleles` for more information.
 
-Note that these databases are for _IgBLAST organisms_. This means that IgBLAST provides its own _auxiliary data_ for them. The `also_in_IgBLAST_auxdata` column displayed by `print_J_alleles()` indicates whether an allele is also annotated in the _auxiliary data_ shipped with IgBLAST or not.
+Note that these databases are for _IgBLAST organisms_. This means that IgBLAST provides its own _auxiliary data_ for them. The `also_in_IgBLAST_auxdata` column displayed by `print_J_alleles()` indicates whether an allele is also annotated in the IgBLAST-provided _auxiliary data_ or not.
 
 #### IMGT germline db for human
 
@@ -122,7 +122,7 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="683" alt="human_reduced4" src="https://github.com/user-attachments/assets/7751092a-2cd2-4a52-9d00-270f39336626" />
 
 Notes:
-- 2 human J alleles from IMGT (`IGHJ5*04` and `IGKJ4*03`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
+- 2 human J alleles from IMGT (`IGHJ5*04` and `IGKJ4*03`) are not annotated in the IgBLAST-provided _auxiliary data_.
 - For these 2 alleles, the CDR3/FWR4 junction was identify with `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for mouse
@@ -135,7 +135,7 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="541" alt="mouse_reduced4" src="https://github.com/user-attachments/assets/2d7a40e3-d7f0-405c-8c10-709ebbcdbc70" />
 
 Notes:
-- 3 mouse J alleles from IMGT (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the _auxiliary data_ shipped with IgBLAST.
+- 3 mouse J alleles from IMGT (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the IgBLAST-provided _auxiliary data_.
 - For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGLJ2P*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
 
@@ -148,7 +148,7 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="665" alt="rabbit_reduced4" src="https://github.com/user-attachments/assets/4cffa9c5-07a0-4eea-8c68-6949b288de6c" />
 
-Note that all 34 rabbit J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
+Note that all 34 rabbit J alleles from IMGT are also annotated in the IgBLAST-provided _auxiliary data_.
 
 #### IMGT germline db for rat
 
@@ -160,7 +160,7 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="325" alt="rat_reduced4" src="https://github.com/user-attachments/assets/be7aaf98-5934-49d8-b130-4bf900f90805" />
 
 Notes:
-- All 15 rat J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST. However, the annotations provided for `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
+- All 15 rat J alleles from IMGT are also annotated in the IgBLAST-provided _auxiliary data_. However, the annotations provided by IgBLAST for rat `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
 - The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_via_fwr4_comparisons()`.
 
 #### IMGT germline db for rhesus monkey
@@ -172,7 +172,7 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="484" alt="rhesus_monkey_reduced4" src="https://github.com/user-attachments/assets/b867e555-a34b-49d4-8a00-4b0bdbbe7335" />
 
-Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the _auxiliary data_ shipped with IgBLAST.
+Note that all 24 rhesus monkey J alleles from IMGT are also annotated in the IgBLAST-provided _auxiliary data_.
 
 ### 3.2 Auxiliary data included in the IMGT germline databases for non-IgBLAST organisms
 
