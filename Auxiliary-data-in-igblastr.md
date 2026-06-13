@@ -89,7 +89,7 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 
    - First a motif-based approach is used: For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
 
-   - If we didn't find the `WGXG`/`FGXG` motifs in some alleles (unsolved alleles), then we try to identify the CDR3/FWR4 junction with `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`. This is how it works:
+   - If we didn't find the `WGXG`/`FGXG` motifs in some alleles (unsolved alleles), then we try to identify the CDR3/FWR4 junction with `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`. This is how it works:
 
      - For each unsolved allele, the function moves a sliding window of 10 amino acids along the allele sequence, and, for each window, it computes the Hamming distance between the sequence in the window and the set of known FWR4 sequences.
 
@@ -97,7 +97,7 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 
      - If the "best window" has no more than 2 mismatches with a known FWR4 sequence (Hamming distance <= 2), then it's considered to be the FWR4 of the unsolved allele.
 
-     See `?infer_cdr3_ends_from_fwr4_aa_comparisons` for more information.
+     See `?solve_cdr3_ends_using_fwr4_aa_comparisons` for more information.
 
 4. Last but not least: the **igblastr**-generated _auxiliary data_ is compared with the IgBLAST-provided _auxiliary data_ (for the J alleles that are annotated in both), and an error is raised if they disagree.
 
@@ -137,7 +137,7 @@ print_J_alleles(db_name, translate=TRUE)
 Notes:
 - 3 mouse J alleles from IMGT (`IGLJ2P*01`, `IGLJ4*01_Mus_spretus`, and `IGLJ5*01_Mus_spretus`) are not annotated in the IgBLAST-provided _auxiliary data_.
 - For `IGLJ4*01_Mus_spretus` and `IGLJ5*01_Mus_spretus`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
-- For `IGLJ2P*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
+- For `IGLJ2P*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`. The function moves a sliding window of 10 amino acids along the allele sequence until it finds a match with one of the already known FWR4 in the set of J alleles. In this case there was a perfect match with the FWR4 of allele `IGLJ3P*01`.
 
 #### IMGT germline db for rabbit
 
@@ -161,7 +161,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - All 15 rat J alleles from IMGT are also annotated in the IgBLAST-provided _auxiliary data_. However, the annotations provided by IgBLAST for rat `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
-- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
+- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
 
 #### IMGT germline db for rhesus monkey
 
@@ -213,7 +213,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - Except for allele `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
-- For `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
+- For `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
 
 #### IMGT germline db for Equus caballus (horse)
 
@@ -226,7 +226,7 @@ print_J_alleles(db_name, translate=TRUE)
 Notes:
 - IMGT provides no J alleles for the IGL locus.
 - Except for allele `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
-- For `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
+- For `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
 
 #### IMGT germline db for Gorilla gorilla gorilla
 
@@ -248,7 +248,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - Except for alleles `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
-- For `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
+- For `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
 
 #### IMGT germline db for Macaca fascicularis (crab-eating macaque)
 
@@ -268,11 +268,13 @@ Notes:
 db_name <- install_IMGT_germline_db("202614-2", "Mustela_putorius_furo")
 print_J_alleles(db_name, translate=TRUE)
 ```
-<img width="570" height="432" alt="ferret_reduced4" src="https://github.com/user-attachments/assets/806068f5-6f80-402a-b8c8-00e9e73554ff" />
+<img width="570" height="431" alt="ferret_reduced4" src="https://github.com/user-attachments/assets/82af0a67-7904-4c5d-9264-d2e2aab50f3f" />
+
 
 Notes:
-- For `IGKJ2*01` and `IGLJ8*01`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
-- For all other 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- Except for alleles `IGKJ2*01` and `IGLJ8*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+- For `IGKJ2*01` the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`.
+- For `IGLJ8*01` the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()` or `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`.
 
 #### IMGT germline db for Oncorhynchus mykiss (rainbow trout)
 
@@ -307,7 +309,7 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="486" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/013b421a-a735-4cb6-94d2-6e4df34d6795" />
 
 Notes:
-- For `IGHJ4*01`, `IGHJ9*01`, and `IGHJ9*02`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
+- For `IGHJ4*01`, `IGHJ9*01`, and `IGHJ9*02`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
 - For all other 21 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Salmo salar (atlantic salmon)
@@ -321,7 +323,7 @@ print_J_alleles(db_name, translate=TRUE)
 Notes:
 - IMGT only provides germline J alleles for the IGH locus (heavy chain).
 - Except for allele `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
-- For `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::infer_cdr3_ends_from_fwr4_aa_comparisons()`.
+- For `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
 
 #### IMGT germline db for Sus scrofa (pig)
 
@@ -335,6 +337,7 @@ Notes that, for all 19 alleles, the CDR3/FWR4 junction was identified by `igblas
 
 
 ## 4. sessionInfo()
+
 
 ```
 > sessionInfo()
@@ -362,9 +365,9 @@ attached base packages:
 [8] base     
 
 other attached packages:
-[1] igblastr_1.3.6      Biostrings_2.81.2   Seqinfo_1.3.0      
+[1] igblastr_1.3.10     Biostrings_2.81.3   Seqinfo_1.3.0      
 [4] XVector_0.53.0      IRanges_2.47.2      S4Vectors_0.51.3   
-[7] BiocGenerics_0.59.6 generics_0.1.4      tibble_3.3.1       
+[7] BiocGenerics_0.59.7 generics_0.1.4      tibble_3.3.1       
 
 loaded via a namespace (and not attached):
  [1] crayon_1.5.3        vctrs_0.7.3         httr_1.4.8         
@@ -374,5 +377,5 @@ loaded via a namespace (and not attached):
 [13] rvest_1.0.5         pkgconfig_2.0.3     R.oo_1.27.1        
 [16] R.utils_2.13.0      R6_2.6.1            pillar_1.11.1      
 [19] curl_7.1.0          magrittr_2.0.5      R.methodsS3_1.8.2  
-[22] tools_4.6.0         xml2_1.5.2         
+[22] tools_4.6.0         xml2_1.5.2              
 ```
