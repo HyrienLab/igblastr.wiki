@@ -270,9 +270,9 @@ print_J_alleles(db_name, translate=TRUE)
 
 
 Notes:
-- Except for alleles `IGKJ2*01` and `IGLJ8*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGKJ2*01` the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`.
 - For `IGLJ8*01` the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()` or `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`.
+- For all other 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Oncorhynchus mykiss (rainbow trout)
 
@@ -320,8 +320,8 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - IMGT only provides germline J alleles for the IGH locus (heavy chain).
-- Except for allele `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGHJ1T1D*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
+- For all other 22 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Sus scrofa (pig)
 
