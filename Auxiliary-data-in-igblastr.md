@@ -159,7 +159,7 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - All 15 rat J alleles from IMGT are also annotated in the IgBLAST-provided _auxiliary data_. However, the annotations provided by IgBLAST for rat `IGKJ3*01` are incomplete (the CDR3/FWR4 junction is not reported).
-- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
+- The CDR3/FWR4 junction for `IGKJ3*01` could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()` or `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`.
 
 #### IMGT germline db for rhesus monkey
 
@@ -307,7 +307,7 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="486" alt="orangutan_reduced4" src="https://github.com/user-attachments/assets/013b421a-a735-4cb6-94d2-6e4df34d6795" />
 
 Notes:
-- For `IGHJ4*01`, `IGHJ9*01`, and `IGHJ9*02`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
+- For `IGHJ4*01`, `IGHJ9*01`, and `IGHJ9*02`, the CDR3/FWR4 junction could not be identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search), nor by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()` or `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`.
 - For all other 21 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Salmo salar (atlantic salmon)
