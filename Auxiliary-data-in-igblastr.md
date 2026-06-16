@@ -81,7 +81,7 @@ However, this data doesn't get updated on a regular basis by the NCBI folks, and
 
 The _auxiliary data_ included in a germline database created with `install_IMGT_germline_db()` is generated as follow:
 
-1. The coding starts of the J alleles are obtained from the header lines in the IMGT FASTA files. See `?parse_imgt_fasta_headers` for more information.
+1. `igblastr::parse_imgt_fasta_headers()` is used to extract the codon starts of the J alleles from the header lines in the IMGT FASTA files. See `?parse_imgt_fasta_headers` for more information.
 
 2. `igblastr::compute_auxdata()` is used to produce the initial _auxiliary data_. `compute_auxdata()` uses a motif-based approach to identify the CDR3/FWR4 junction on each J allele. For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
 
