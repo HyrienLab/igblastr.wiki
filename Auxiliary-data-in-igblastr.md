@@ -85,7 +85,7 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 
 2. `igblastr::compute_auxdata()` is used to produce the initial _auxiliary data_. `compute_auxdata()` uses a motif-based approach to identify the CDR3/FWR4 junction on each J allele. For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
 
-3. `igblastr::fill_missing_auxdata_with_ref_auxdata()` is used to validate the initial _auxiliary data_ against the IgBLAST-provided _auxiliary data_, and to complete it. See `?fill_missing_auxdata_with_ref_auxdata` for more information.
+3. `igblastr::validate_and_complete_auxdata_with_ref()` is used to validate the initial _auxiliary data_ against the IgBLAST-provided _auxiliary data_, and to complete it. See `?validate_and_complete_auxdata_with_ref` for more information.
 
 4. If for some J alleles the CDR3/FWR4 junction is still unknown, then we try to identify it with `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`. This is how it works:
 
@@ -363,17 +363,20 @@ attached base packages:
 [8] base     
 
 other attached packages:
-[1] igblastr_1.3.10     Biostrings_2.81.3   Seqinfo_1.3.0      
+[1] igblastr_1.3.11     Biostrings_2.81.3   Seqinfo_1.3.0      
 [4] XVector_0.53.0      IRanges_2.47.2      S4Vectors_0.51.3   
 [7] BiocGenerics_0.59.7 generics_0.1.4      tibble_3.3.1       
 
 loaded via a namespace (and not attached):
- [1] crayon_1.5.3        vctrs_0.7.3         httr_1.4.8         
- [4] cli_3.6.6           rlang_1.2.0         UCSC.utils_1.9.0   
- [7] jsonlite_2.0.0      xtable_1.8-8        glue_1.8.1         
-[10] GenomeInfoDb_1.49.1 lifecycle_1.0.5     compiler_4.6.0     
-[13] rvest_1.0.5         pkgconfig_2.0.3     R.oo_1.27.1        
-[16] R.utils_2.13.0      R6_2.6.1            pillar_1.11.1      
-[19] curl_7.1.0          magrittr_2.0.5      R.methodsS3_1.8.2  
-[22] tools_4.6.0         xml2_1.5.2              
+ [1] jsonlite_2.0.0      compiler_4.6.0      crayon_1.5.3       
+ [4] promises_1.5.0      Rcpp_1.1.1-1.1      xml2_1.5.2         
+ [7] later_1.4.8         fastmap_1.2.0       R6_2.6.1           
+[10] curl_7.1.0          GenomeInfoDb_1.49.1 pillar_1.11.1      
+[13] R.utils_2.13.0      rlang_1.2.0         websocket_1.4.4    
+[16] otel_0.2.0          cli_3.6.6           magrittr_2.0.5     
+[19] ps_1.9.3            rvest_1.0.5         processx_3.9.0     
+[22] xtable_1.8-8        lifecycle_1.0.5     chromote_0.5.1     
+[25] R.methodsS3_1.8.2   R.oo_1.27.1         vctrs_0.7.3        
+[28] glue_1.8.1          httr_1.4.8          UCSC.utils_1.9.0   
+[31] tools_4.6.0         pkgconfig_2.0.3    
 ```
