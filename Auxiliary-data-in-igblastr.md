@@ -81,27 +81,25 @@ However, this data doesn't get updated on a regular basis by the NCBI folks, and
 
 The _auxiliary data_ included in a germline database created with `install_IMGT_germline_db()` is generated as follow:
 
-1. The `coding_frame_start` is obtained from the header lines in the IMGT FASTA files. See `?parse_imgt_fasta_headers` for more information.
+1. The coding starts of the J alleles are obtained from the header lines in the IMGT FASTA files. See `?parse_imgt_fasta_headers` for more information.
 
-2. Using the `coding_frame_start` information, the germline J allele sequences are translated to amino acid sequences.
+2. `compute_auxdata()` is used to produce the initial _auxiliary data_. `compute_auxdata()` uses a motif-based approach to identify the CDR3/FWR4 junction on each J allele. For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
 
-3. To identify the CDR3/FWR4 junction:
+3. `fill_missing_auxdata_with_ref_auxdata()` is used to validate the initial _auxiliary data_ against the IgBLAST-provided _auxiliary data_, and to complete it. See `?fill_missing_auxdata_with_ref_auxdata` for more information.
 
-   - First a motif-based approach is used: For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
+4. If for some J alleles the CDR3/FWR4 junction is still unknown, then we try to identify it with `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`. This is how it works:
 
-   - If we didn't find the `WGXG`/`FGXG` motifs in some alleles (unsolved alleles), then we try to identify the CDR3/FWR4 junction with `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`. This is how it works:
+   - For each unsolved allele, the function moves a sliding window of 10 amino acids along the allele sequence, and, for each window, it computes the Hamming distance between the sequence in the window and the set of known FWR4 sequences.
 
-     - For each unsolved allele, the function moves a sliding window of 10 amino acids along the allele sequence, and, for each window, it computes the Hamming distance between the sequence in the window and the set of known FWR4 sequences.
+   - The "best window" is the window that minimizes this distance.
 
-     - The "best window" is the window that minimizes this distance.
+   - If the "best window" has no more than 2 mismatches with a known FWR4 sequence (Hamming distance <= 2), then it's considered to be the FWR4 of the unsolved allele.
 
-     - If the "best window" has no more than 2 mismatches with a known FWR4 sequence (Hamming distance <= 2), then it's considered to be the FWR4 of the unsolved allele.
+   See `?solve_cdr3_ends_using_fwr4_aa_comparisons` for more information.
 
-     See `?solve_cdr3_ends_using_fwr4_aa_comparisons` for more information.
+5. If for some J alleles the CDR3/FWR4 junction is still unknown, then we try to identify it with `igblastr::solve_cdr3_ends_using_fwr4_dna_comparisons()`. This works the same way as `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()` but at the nucleotide level. See `?solve_cdr3_ends_using_fwr4_dna_comparisons` for more information.
 
-4. Last but not least: the **igblastr**-generated _auxiliary data_ is compared with the IgBLAST-provided _auxiliary data_ (for the J alleles that are annotated in both), and an error is raised if they disagree.
-
-The 4 steps above are performed on-the-fly by `install_IMGT_germline_db()`.
+All the steps above are performed on-the-fly by `install_IMGT_germline_db()`.
 
 
 ## 3. A close look at some igblastr-generated auxiliary data
