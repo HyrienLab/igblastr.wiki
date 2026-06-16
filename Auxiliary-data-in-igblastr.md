@@ -83,9 +83,9 @@ The _auxiliary data_ included in a germline database created with `install_IMGT_
 
 1. The coding starts of the J alleles are obtained from the header lines in the IMGT FASTA files. See `?parse_imgt_fasta_headers` for more information.
 
-2. `compute_auxdata()` is used to produce the initial _auxiliary data_. `compute_auxdata()` uses a motif-based approach to identify the CDR3/FWR4 junction on each J allele. For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
+2. `igblastr::compute_auxdata()` is used to produce the initial _auxiliary data_. `compute_auxdata()` uses a motif-based approach to identify the CDR3/FWR4 junction on each J allele. For human (and most organisms), the FWR4 is expected to start with the `WGXG` and `FGXG` motifs. If we find these motifs on a J allele sequence, then we know where the CDR3/FWR4 junction is. See `?compute_auxdata` for more information.
 
-3. `fill_missing_auxdata_with_ref_auxdata()` is used to validate the initial _auxiliary data_ against the IgBLAST-provided _auxiliary data_, and to complete it. See `?fill_missing_auxdata_with_ref_auxdata` for more information.
+3. `igblastr::fill_missing_auxdata_with_ref_auxdata()` is used to validate the initial _auxiliary data_ against the IgBLAST-provided _auxiliary data_, and to complete it. See `?fill_missing_auxdata_with_ref_auxdata` for more information.
 
 4. If for some J alleles the CDR3/FWR4 junction is still unknown, then we try to identify it with `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`. This is how it works:
 
