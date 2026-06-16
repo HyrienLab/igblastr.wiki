@@ -204,14 +204,14 @@ Since IgBLAST provides no _auxiliary data_ for these organisms, `install_IMGT_ge
 #### IMGT germline db for Canis lupus familiaris (dog)
 
 ```r
-db_name <- install_IMGT_germline_db("202614-2", "Canis lupus familiaris")
+db_name <- install_IMGT_germline_db("202614-2", "Canis_lupus_familiaris")
 print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="413" alt="dog_reduced4" src="https://github.com/user-attachments/assets/bd6d4925-ad84-413e-87df-b543ddeca010" />
 
 Notes:
-- Except for allele `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGKJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
+- For all other 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Equus caballus (horse)
 
@@ -223,8 +223,8 @@ print_J_alleles(db_name, translate=TRUE)
 
 Notes:
 - IMGT provides no J alleles for the IGL locus.
-- Except for allele `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGHJ2*01`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
+- For all other 15 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Gorilla gorilla gorilla
 
@@ -245,8 +245,8 @@ print_J_alleles(db_name, translate=TRUE)
 <img width="570" height="485" alt="ring_tailed_lemur_reduced4" src="https://github.com/user-attachments/assets/0c6b2e05-6a10-4893-a2cd-5920ea92ede5" />
 
 Notes:
-- Except for alleles `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 - For `IGKJ5*01` and `IGKJ5*02`, the CDR3/FWR4 junction was identified by `igblastr::solve_cdr3_ends_using_fwr4_aa_comparisons()`.
+- For all other 22 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Macaca fascicularis (crab-eating macaque)
 
