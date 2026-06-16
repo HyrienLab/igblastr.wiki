@@ -234,7 +234,7 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="521" alt="gorilla_reduced4" src="https://github.com/user-attachments/assets/a0fea18e-a85e-442f-8b52-f39208be52a8" />
 
-Notes that, for all 26 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+Note that, for all 26 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 #### IMGT germline db for Lemur catta (ring-tailed lemur)
 
@@ -331,7 +331,7 @@ print_J_alleles(db_name, translate=TRUE)
 ```
 <img width="570" height="396" alt="pig_reduced4" src="https://github.com/user-attachments/assets/2d70cbdd-1a7f-41c4-9ea6-75f4e19a8e2d" />
 
-Notes that, for all 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
+Note that, for all 19 alleles, the CDR3/FWR4 junction was identified by `igblastr::compute_auxdata()` (`WGXG`/`FGXG` motif search).
 
 
 ## 4. sessionInfo()
