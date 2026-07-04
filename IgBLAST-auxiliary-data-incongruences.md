@@ -1,3 +1,5 @@
+_**IMPORTANT NOTE:** All the incongruences described in this document have been reported to the IgBLAST developers at NCBI and corrected in the updated `human_gl.aux` and `mouse_gl.aux` files available [here](https://ftp.ncbi.nih.gov/blast/executables/igblast/release/patch/optional_file/) (the timestamp for both files is 2026-06-16)._
+
 ### 1. Introduction
 
 This document keeps track of some incongruences observed in the auxiliary data included in IgBLAST (`*_gl.aux` files).
