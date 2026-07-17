@@ -1,0 +1,213 @@
+## 1. Introduction
+
+The `combine_germline_dbs()` function in **igblastr** can be used to combine two
+existing _germline databases_, typically (but not necessarily) from two different
+organisms. This can be useful to analyze BCR sequences from a hybrid organism
+like a humanized mouse.
+
+To illustrate this, we're going to analyze BCR sequences from NCBI projects KJBA01 and KJBB01:
+- https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBA01 (33464 heavy chain sequences)
+- https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBB01 (33464 light chain sequences)
+
+These BCR sequences are from a possibly engineered mouse.
+
+The question we'll try to answer below is what loci/genes have been replaced
+with human loci/genes, if any.
+
+
+## 2. Fetch the BCR sequences to analyze
+
+```r
+library(Biostrings)
+
+fasta_files <- c(heavy="KJBA01.1.fsa_nt.gz", light="KJBB01.1.fsa_nt.gz")
+fasta_urls <- paste0("https://sra-download.ncbi.nlm.nih.gov/traces/",
+                     c("wgs04", "wgs01"), "/wgs_aux/KJ/",
+                     c("BA/KJBA01/", "BB/KJBB01/"), fasta_files)
+
+heavy_sequences <- readDNAStringSet(fasta_urls[[1]])
+light_sequences <- readDNAStringSet(fasta_urls[[2]])
+
+## 33464 heavy chain sequences:
+length(heavy_sequences)
+
+## 33464 heavy chain sequences:
+length(light_sequences)
+```
+
+
+## 3. Analyze the BCR sequences with igblastr
+
+```r
+library(igblastr)
+```
+
+### Create the hybrid germline database
+
+For this analysis, we create a hybrid _germline database_ by combining
+_germline databases_ from human and mouse. Note that allele names are not
+unique across species, so we add suffixes to the human and mouse allele names
+to avoid name clashes (e.g., `IGHV2-5*01_Hs` vs. `IGHV2-5*01_Mm`):
+```r
+db_name1 <- install_IMGT_germline_db("202614-2", "Homo_sapiens")
+db_name2 <- install_IMGT_germline_db("202614-2", "Mus_musculus")
+db_name <- "comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL"
+combine_germline_dbs(db_name, db_name1, db_name2, suffix1="_Hs", suffix2="_Mm")
+```
+
+Select the new hybrid _germline database_ as the database to use
+with `igblastn()`:
+```{r}
+use_germline_db(db_name)
+
+list_germline_dbs()
+#  db_name                                       V   D   J intdata auxdata  
+#  _OGRDB.human.IGH+IGK+IGL.202410             342  31  23    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202410.src         354  33  24    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202605             367  31  23    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202605.src         379  33  24    TRUE    TRUE  
+#  _OGRDB.mouse.CAST_EiJ.IGH+IGK+IGL.202603    184   9  22    TRUE    TRUE  
+#  _OGRDB.mouse.LEWES_EiJ.IGH+IGK+IGL.202603   169  11  22    TRUE    TRUE  
+#  _OGRDB.mouse.MSM_MsJ.IGH+IGK+IGL.202603     172   9  22    TRUE    TRUE  
+#  _OGRDB.mouse.NOD_ShiLtJ.IGH+IGK+IGL.202205  149   9  22    TRUE    TRUE  
+#  _OGRDB.mouse.PWD_PhJ.IGH+IGK+IGL.202410     184  10  22    TRUE    TRUE  
+#  _OGRDB.rainbow_trout.IGH.202606              81  26  18    TRUE    TRUE  
+#  _OGRDB.rhesus_monkey.IGH+IGK+IGL.202602    2294  72  39    TRUE    TRUE  
+#  IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL      730  48  35    TRUE    TRUE  
+#  IMGT-202614-2.Mus_musculus.IGH+IGK+IGL      865  61  27    TRUE    TRUE  
+#  comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL 1595 109  62    TRUE    TRUE *
+```
+
+### Call igblastn() on the sequences to analyze
+
+```r
+## Analyse the heavy chain sequences (takes about 5 min):
+heavy_airr <- igblastn(heavy_sequences, num_alignments_V=1,
+                                        num_alignments_D=1,
+                                        num_alignments_J=1)
+table(heavy_airr$locus)  # sanity check
+#   IGH 
+# 33464 
+
+## Analyse the light chain sequences (takes about 2-3 min):
+light_airr <- igblastn(light_sequences, num_alignments_V=1,
+                                        num_alignments_D=1,
+                                        num_alignments_J=1)
+table(light_airr$locus)  # sanity check
+#   IGK   IGL 
+# 32962   502 
+```
+
+
+## 4. Take a close look at columns `v_call`, `d_call`, and `j_call`
+
+### In `heavy_airr`
+
+```r
+extract_suffix <- function(x) {nc <- nchar(x); factor(substr(x, nc-2, nc), levels=c("_Hs", "_Mm"))}
+
+table(extract_suffix(heavy_airr$v_call))
+#   _Hs   _Mm 
+# 33460     4 
+
+table(extract_suffix(heavy_airr$d_call))
+#   _Hs   _Mm 
+# 32701   421 
+
+table(extract_suffix(heavy_airr$j_call))
+#   _Hs   _Mm 
+# 33462     2 
+
+```
+All heavy-chain sequences align to human V and J alleles. Most also align
+to human D alleles, with only a small fraction (about 1%) aligning to
+mouse D alleles instead.
+
+However it's worth noting that only a very small set of V genes are expressed
+in this dataset:
+```r
+table(allele2gene(heavy_airr$v_call))  # 4 IGHV genes only
+# IGHV1-18  IGHV1-2 IGHV1-22 IGHV1-75 IGHV3-15  IGHV4-4 IGHV4-59 
+#        2     7428        1        1     8651    17274      107 
+```
+
+So do we really have ennough evidence to support the claim that all IGH
+genes in this mouse have been replaced with IGH genes from human?
+
+### In `light_airr`
+
+```r
+table(extract_suffix(light_airr$v_call))
+#   _Hs   _Mm 
+#  6948 26516 
+
+table(extract_suffix(light_airr$j_call))
+#   _Hs   _Mm 
+#  6947 26517
+```
+
+Only about 20% of light-chain sequences align to human V and J alleles.
+
+Now looking at the human/mouse assignment distribution per light chain locus:
+```r
+table(light_airr$locus, extract_suffix(light_airr$v_call))
+#         _Hs   _Mm
+#   IGK  6948 26014
+#   IGL     0   502
+
+table(light_airr$locus, extract_suffix(light_airr$j_call))
+#         _Hs   _Mm
+#   IGK  6947 26015
+#   IGL     0   502
+```
+
+What do we learn from this? That the IGL locus of this mouse was not engineered but
+that its IGK locus was "partially" engineered?
+
+
+## 5. sessionInfo()
+
+```
+> sessionInfo()
+R version 4.6.0 beta (2026-04-16 r89899)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /home/hpages/R/R-4.6.r89899/lib/libRblas.so 
+LAPACK: /home/hpages/R/R-4.6.r89899/lib/libRlapack.so;  LAPACK version 3.12.1
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB              LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/Los_Angeles
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+[1] igblastr_1.2.14     tibble_3.3.1        Biostrings_2.80.1  
+[4] Seqinfo_1.2.0       XVector_0.52.0      IRanges_2.46.0     
+[7] S4Vectors_0.50.1    BiocGenerics_0.58.1 generics_0.1.4     
+
+loaded via a namespace (and not attached):
+ [1] jsonlite_2.0.0      compiler_4.6.0      crayon_1.5.3       
+ [4] promises_1.5.0      Rcpp_1.1.2          xml2_1.6.0         
+ [7] later_1.4.8         fastmap_1.2.0       R6_2.6.1           
+[10] curl_7.1.0          GenomeInfoDb_1.48.0 pillar_1.11.1      
+[13] R.utils_2.13.0      rlang_1.3.0         websocket_1.4.4    
+[16] otel_0.2.0          cli_3.6.6           magrittr_2.0.5     
+[19] ps_1.9.3            rvest_1.0.5         processx_3.9.0     
+[22] xtable_1.8-8        lifecycle_1.0.5     chromote_0.5.1     
+[25] R.methodsS3_1.8.2   R.oo_1.27.1         vctrs_0.7.3        
+[28] glue_1.8.1          httr_1.4.8          tools_4.6.0        
+[31] pkgconfig_2.0.3     UCSC.utils_1.8.0   
+```
+
