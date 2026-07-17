@@ -31,7 +31,7 @@ light_sequences <- readDNAStringSet(fasta_urls[[2]])
 ## 33464 heavy chain sequences:
 length(heavy_sequences)
 
-## 33464 heavy chain sequences:
+## 33464 light chain sequences:
 length(light_sequences)
 ```
 
