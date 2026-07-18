@@ -137,7 +137,7 @@ table(allele2gene(heavy_airr$v_call))  # 4 IGHV genes only
 #        2     7428        1        1     8651    17274      107 
 ```
 
-So do we really have ennough evidence to support the claim that all IGH
+So do we really have enough evidence to support the claim that all IGH
 genes in this mouse have been replaced with IGH genes from human?
 
 ### In `light_airr`
