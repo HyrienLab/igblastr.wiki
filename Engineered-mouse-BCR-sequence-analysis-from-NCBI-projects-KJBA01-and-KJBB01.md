@@ -87,7 +87,9 @@ Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long en
 heavy_airr <- igblastn(heavy_sequences, num_alignments_V=1,
                                         num_alignments_D=1,
                                         num_alignments_J=1)
-table(heavy_airr$locus)  # sanity check
+
+## Sanity check:
+table(heavy_airr$locus)
 #   IGH 
 # 33464 
 
@@ -95,7 +97,9 @@ table(heavy_airr$locus)  # sanity check
 light_airr <- igblastn(light_sequences, num_alignments_V=1,
                                         num_alignments_D=1,
                                         num_alignments_J=1)
-table(light_airr$locus)  # sanity check
+
+## Sanity check:
+table(light_airr$locus)
 #   IGK   IGL 
 # 32962   502 
 ```
