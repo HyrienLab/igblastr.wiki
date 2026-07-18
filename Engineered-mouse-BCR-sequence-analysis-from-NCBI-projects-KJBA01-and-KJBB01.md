@@ -125,8 +125,8 @@ table(extract_suffix(heavy_airr$j_call))
 # 33462     2 
 
 ```
-All heavy-chain sequences align to human V and J alleles. Most also align
-to human D alleles, with only a small fraction (about 1%) aligning to
+Almost all heavy-chain sequences align to human V and J alleles. Most also
+align to human D alleles, with only a small fraction (about 1%) aligning to
 mouse D alleles instead.
 
 However it's worth noting that only a very small set of V genes are expressed
