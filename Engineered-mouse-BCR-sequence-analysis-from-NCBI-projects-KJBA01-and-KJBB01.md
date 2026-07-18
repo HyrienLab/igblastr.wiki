@@ -129,7 +129,7 @@ Almost all heavy-chain sequences align to human V and J alleles. Most also
 align to human D alleles, with only a small fraction (about 1%) aligning to
 mouse D alleles instead.
 
-However it's worth noting that only a very small set of V genes are expressed
+However it's worth noting that only a very small set of V genes are represented
 in this dataset:
 ```r
 table(allele2gene(heavy_airr$v_call))  # 4 IGHV genes only
