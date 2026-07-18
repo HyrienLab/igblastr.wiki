@@ -78,7 +78,7 @@ list_germline_dbs()
 #  comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL 1595 109  62    TRUE    TRUE *
 ```
 
-Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 don't reach into the C regions so we're not using any C-region database for this analysis.
+Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions so we're not using any C-region database for this analysis.
 
 ### Call igblastn() on the sequences to analyze
 
