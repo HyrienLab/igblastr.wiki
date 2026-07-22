@@ -5,15 +5,15 @@ In Kymab’s Intelliselect Transgenic mouse (Kymouse), a complete set of human v
 genes of the IGH locus as well as the V and J genes of the Igλ and Igκ loci were inserted at the sites of the endogenous
 mouse loci.
 
-Our goal will is to verify that all Kymouse BCR sequences get effectively assigned to human V(D)J genes.
+Our goal is to verify that all Kymouse BCR sequences get effectively assigned to human V(D)J genes.
 
 
 ## 2. Prepare the query sequences
 
-We're going to analyze the Kymouse heavy-chain BCR sequences from KyDab project
-[Influenza #1 Project](https://kydab.naturalantibody.com/influenza-01). The 3,950
+We're going to use **igblastr** to analyze the Kymouse heavy-chain BCR sequences from KyDab
+project [Influenza #1 Project](https://kydab.naturalantibody.com/influenza-01). The 3,950
 heavy-chain BCR sequences from this project are stored in the `Influenza-KV7015_heavy.fasta`
-file included in **igblastr**:
+file included in the package:
 ```r
 library(igblastr)
 fasta_file <- "Influenza-KV7015_heavy.fasta"
@@ -51,8 +51,7 @@ AIRR_df <- igblastn(query, num_alignments_V=1, num_alignments_D=1, num_alignment
 
 ## 5. A close look at columns `v_call`, `d_call`, and `j_call`
 
-In the context of this vignette, we're only going to verify that the Kymouse heavy-chain
-sequences align to human V, D, and J alleles:
+Let's verify that the Kymouse heavy-chain sequences align to human V, D, and J alleles:
 ```r
 # extract_suffix() assumes suffixes of length 3, e.g. "_Hs"/"_Mm":
 extract_suffix <- function(x) {nc <- nchar(x); factor(substr(x, nc-2, nc), levels=c("_Hs", "_Mm"))}
@@ -88,12 +87,13 @@ table(extract_suffix(names(load_germline_sequences(db_name, region_types="D"))))
 #  48  61
 ```
 
-Of the 61 mouse D alleles in the hybrid _germline database_, 24 are called by the 206 Kymouse BCR sequences. This leaves 37 mouse D alleles uncalled:
+Of the 61 mouse D alleles in the hybrid _germline database_, 24 are called by the 206 Kymouse BCR sequences:
 ```r
 called_mouse_D_allele_names <- unique(grep("_Mm$", AIRR_df$d_call, value=TRUE))
 length(called_mouse_D_allele_names)
 # [1] 24
 ```
+This leaves 37 mouse D alleles uncalled.
 
 Let's load the nucleotide sequences of the called and uncalled mouse D alleles in two DNAStringSet objects:
 ```r
@@ -136,7 +136,7 @@ uncalled_mouse_D_alleles
 
 Question: How close are the 24 called mouse D alleles to the human D alleles? Do they tend to be closer than the 37 uncalled mouse D alleles?
 
-### Mouse D allele Levenshtein distances to the closest human D allele
+### Compute the Levenshtein distance from each mouse D allele to its closest human D allele
 
 Load the nucleotide sequences of the 48 human D alleles:
 ```r
@@ -150,11 +150,39 @@ ldmat1 <- adist(as.character(called_mouse_D_alleles), as.character(human_D_allel
 ldmat2 <- adist(as.character(uncalled_mouse_D_alleles), as.character(human_D_alleles))
 ```
 
-Levenshtein distance from each mouse D allele to the closest human D allele:
+Levenshtein distance from each mouse D allele to its closest human D allele:
 ```r
 library(matrixStats)
+
+## From each called mouse D allele to its closest human D allele:
 ld1 <- rowMins(ldmat1)
+ld1
+#   IGHD3-1*01   IGHD3-3*01   IGHD4-1*01   IGHD6-1*01   IGHD2-1*01 IGHD6-1-1*01 
+#            6            6            2           14            4           14 
+#   IGHD1-1*01  IGHD2-10*01   IGHD1-3*01   IGHD3-2*01   IGHD4-1*02   IGHD1-1*02 
+#            8            5            9            7            3            7 
+#   IGHD2-2*01   IGHD5-1*01   IGHD2-5*01   IGHD5-9*01  IGHD2-13*01   IGHD1-2*01 
+#            5            7            4            8            3            7 
+#  IGHD6-11*01   IGHD6-2*01   IGHD2-4*01  IGHD2-14*01  IGHD2-10*02  IGHD5-10*01 
+#           14           14            6            6            6            7 
+
+## From each uncalled mouse D allele to its closest human D allele:
 ld2 <- rowMins(ldmat2)
+ld2
+#  IGHD2-11*01  IGHD2-11*02  IGHD2-12*01  IGHD2-15*01   IGHD2-3*01   IGHD2-6*01 
+#            6            5           12            6            5            4 
+#   IGHD2-7*01   IGHD2-8*01   IGHD2-9*01   IGHD2-9*02   IGHD3-2*02 IGHD5-1-1*01 
+#            5            4            6            6            7            7 
+#  IGHD5-11*01  IGHD5-12*01  IGHD5-13*01  IGHD5-14*01  IGHD5-15*01   IGHD5-2*01 
+#            7            7            7            7            7            7 
+#   IGHD5-3*01   IGHD5-4*01   IGHD5-5*01   IGHD5-6*01   IGHD5-7*01   IGHD5-8*01 
+#            7            7            6            7            7            7 
+#   IGHD6-1*02  IGHD6-10*01  IGHD6-12*01 IGHD6-2-1*01 IGHD6-2-1*02   IGHD6-3*01 
+#           15           14           14           14           15           14 
+#   IGHD6-4*01   IGHD6-5*01   IGHD6-6*01   IGHD6-7*01   IGHD6-7*02   IGHD6-8*01 
+#           15           14           14           14           14           14 
+#   IGHD6-9*01 
+#           14 
 ```
 
 Average Levenshtein distance to the closest human D allele:
@@ -168,11 +196,11 @@ mean(ld2)
 # [1] 9.216216
 ```
 
-### Distribution of Levenshtein distance to closest human D allele for the 2 sets of mouse D alleles, called and uncalled
+### Distribution of Levenshtein distance to closest human D allele for the 2 sets of mouse D alleles: called and uncalled
 
-<img width="480" height="480" alt="dist_hist1" src="https://github.com/user-attachments/assets/462130b7-dce9-434d-8381-8ed1fa6de1b9" />
+<img width="400" height="400" alt="dist_hist1" src="https://github.com/user-attachments/assets/462130b7-dce9-434d-8381-8ed1fa6de1b9" />
 
-<img width="480" height="480" alt="dist_hist2" src="https://github.com/user-attachments/assets/db6010f9-8307-4ccf-a5f4-12fa38b7833c" />
+<img width="400" height="400" alt="dist_hist2" src="https://github.com/user-attachments/assets/db6010f9-8307-4ccf-a5f4-12fa38b7833c" />
 
 The two plots above were obtained with:
 ```r
