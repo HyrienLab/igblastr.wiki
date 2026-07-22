@@ -111,20 +111,20 @@ The `igbrowser()` function in **igblastr** can be used to display the annotated 
 returned by `igblastn()` in a browser.  For each sequence, the V, D, and J segments are shown
 as well as the FWR1-4 and CDR1-3 regions.
 
-Let's display the first five annotated heavy sequences:
+For example, to display the first five annotated heavy sequences:
 ```r
 igbrowser(heavy_airr[1:5, ])
 ```
-<div style="overflow-x: auto;">
-<img alt="first_five_heavy_sequences_cropped" src="https://github.com/user-attachments/assets/bb4b4df9-e4a5-413c-a44b-e71757fd2c1d" />
+<div style="overflow-x: auto; white-space: nowrap;">
+<img width="2000px" height="250px" style="display: block; max-width: none;" alt="first_five_heavy_sequences_cropped" src="https://github.com/user-attachments/assets/bb4b4df9-e4a5-413c-a44b-e71757fd2c1d" />
 </div>
 
-and the first five annotated light sequences:
+And to display the first five annotated light sequences:
 ```r
 igbrowser(light_airr[1:5, ])
 ```
-<div style="overflow-x: auto;">
-<img alt="first_five_light_sequences_cropped" src="https://github.com/user-attachments/assets/3bde8c98-267c-4910-ad24-a0a99a4b6a01" />
+<div style="overflow-x: auto; white-space: nowrap;">
+<img width="2000px" height="250px" style="display: block; max-width: none;" alt="first_five_light_sequences_cropped" src="https://github.com/user-attachments/assets/3bde8c98-267c-4910-ad24-a0a99a4b6a01" />
 </div>
 
 
