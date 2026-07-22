@@ -84,9 +84,7 @@ Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long en
 
 ```r
 ## Analyse the heavy chain sequences (takes about 5 min):
-heavy_airr <- igblastn(heavy_sequences, num_alignments_V=1,
-                                        num_alignments_D=1,
-                                        num_alignments_J=1)
+heavy_airr <- igblastn(heavy_sequences, num_alignments_V=1, num_alignments_D=1, num_alignments_J=1)
 
 ## Sanity check:
 table(heavy_airr$locus)
@@ -94,9 +92,7 @@ table(heavy_airr$locus)
 # 33464 
 
 ## Analyse the light chain sequences (takes about 2-3 min):
-light_airr <- igblastn(light_sequences, num_alignments_V=1,
-                                        num_alignments_D=1,
-                                        num_alignments_J=1)
+light_airr <- igblastn(light_sequences, num_alignments_V=1, num_alignments_D=1, num_alignments_J=1)
 
 ## Sanity check:
 table(light_airr$locus)
