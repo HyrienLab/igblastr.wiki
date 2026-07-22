@@ -76,7 +76,7 @@ mouse D alleles instead.
 One possible explanation for this is that 206 Kymouse BCR sequences got somehow erroneously assigned to a mouse D allele because these alleles are too similar to an existing human D allele, so IgBLAST called the mouse D allele instead of the human D allele.
 
 
-## 6. A close look at the called mouse D alleles vs uncalled mouse D alleles
+## 6. A close look at the nucleotide sequences of the called vs uncalled mouse D alleles
 
 ### Load the nucleotide sequences of the mouse D alleles
 
