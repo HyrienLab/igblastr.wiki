@@ -12,7 +12,7 @@ Our goal will be to verify that all Kymouse BCR sequences get effectively assign
 We're going to analyze the Kymouse heavy-chain BCR sequences from KyDab project
 [Influenza #1 Project](https://kydab.naturalantibody.com/influenza-01). The 3,950
 heavy-chain BCR sequences from this project are stored in the `Influenza-KV7015_heavy.fasta`
-file included in `r Biocpkg("igblastr")`:
+file included in **igblastr**:
 ```{r}
 library(igblastr)
 fasta_file <- "Influenza-KV7015_heavy.fasta"
