@@ -229,7 +229,7 @@ plot_distance_hist(d2, maxcount, "number of UNCALLED mouse D alleles")
 
 ## 7. Conclusion
 
-It's not clear that 206 Kymouse BCR sequences got erroneously assigned to a mouse D allele because these alleles are too similar to an existing human D allele.
+It's not clear that the reason why 206 Kymouse BCR sequences got assigned to a mouse D allele is because these alleles are too similar to an existing human D allele.
 
 Could it be that Kymouse actually still has some mouse D genes i.e. that not all D genes were actually replaced with human D genes when they engineered it?
 
