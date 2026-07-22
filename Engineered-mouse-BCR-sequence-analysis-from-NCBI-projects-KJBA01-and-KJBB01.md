@@ -30,13 +30,17 @@ light_sequences <- readDNAStringSet(fasta_urls[[2]])
 
 ## 33464 heavy chain sequences:
 length(heavy_sequences)
+# [1] 33464
 
 ## 33464 light chain sequences:
 length(light_sequences)
+# [1] 33464
 ```
 
 
 ## 3. Analyze the BCR sequences with igblastr
+
+### Load igblastr
 
 ```r
 library(igblastr)
@@ -101,7 +105,30 @@ table(light_airr$locus)
 ```
 
 
-## 4. Take a close look at columns `v_call`, `d_call`, and `j_call`
+## 4. Visuzalize annotated sequences with igbrowser()
+
+The `igbrowser()` function in **igblastr** can be used to display the annotated BCR sequences
+returned by `igblastn()` in a browser.  For each sequence, the V, D, and J segments are shown
+as well as the FWR1-4 and CDR1-3 regions.
+
+Let's display the first five annotated heavy sequences:
+```r
+igbrowser(heavy_airr[1:5, ])
+```
+<div style="overflow-x: auto;">
+<img alt="first_five_heavy_sequences_cropped" src="https://github.com/user-attachments/assets/bb4b4df9-e4a5-413c-a44b-e71757fd2c1d" />
+</div>
+
+and the first five annotated light sequences:
+```r
+igbrowser(light_airr[1:5, ])
+```
+<div style="overflow-x: auto;">
+<img alt="first_five_light_sequences_cropped" src="https://github.com/user-attachments/assets/3bde8c98-267c-4910-ad24-a0a99a4b6a01" />
+</div>
+
+
+## 5. A close look at columns `v_call`, `d_call`, and `j_call`
 
 ### In `heavy_airr`
 
@@ -167,8 +194,20 @@ What do we learn from this? That the IGL locus of this mouse was not engineered 
 that its IGK locus was "partially" engineered?
 
 
-## 5. sessionInfo()
+## 6. igblast_info()/sessionInfo()
 
+**igblast_info():**
+```
+> igblast_info()
+igblast_root:        /home/hpages/.cache/R/igblastr/igblast_roots/1.22.0
+igblast_build:       igblast 1.22.0, build Oct 11 2023 16:06:20
+igblastn_version:    1.22.0
+makeblastdb_version: 2.15.0+
+OS/arch:             Linux/x86_64
+igblast_organisms:   human, mouse, rabbit, rat, rhesus_monkey
+```
+
+**sessionInfo():**
 ```
 > sessionInfo()
 R version 4.6.0 beta (2026-04-16 r89899)
