@@ -82,14 +82,15 @@ list_germline_dbs()
 #  comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL 1595 109  62    TRUE    TRUE *
 ```
 
-Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions so we're not using any C-region database for this analysis.
+Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions
+so we're not using any C-region database for this analysis.
 
 ### Restrict IgBLAST search to a subset of germline genes
 
-The `igblastn` _standalone executable_ in standard IgBLAST allows one to restrict the search of the germline database to a
-set of allele names supplied by the user. This feature is also available in **igblastr** via the `germline_db_[VDJ]_seqidlist`
-arguments of the `igblastn()` function. Each of these arguments can take a list of allele names supplied either as a
-character vector or as the path to a file containing one allele name per line.
+The `igblastn` _standalone executable_ in standard IgBLAST allows one to restrict the search of
+the _germline database_ to a set of allele names supplied by the user. This feature is also available in **igblastr**
+via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Each of these arguments can take a list
+of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
 
 We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy chain sequences)
 to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search. To achieve this, we're going
