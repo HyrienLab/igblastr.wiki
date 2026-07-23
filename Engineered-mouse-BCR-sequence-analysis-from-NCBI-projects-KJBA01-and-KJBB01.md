@@ -93,9 +93,9 @@ via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Ea
 of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
 
 We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy chain sequences)
-to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search. To achieve this, we're going
-to construct a character vector that contains all the allele names associated with human genes IGHV1-2, IGHV3-15, and IGHV4-4,
-together with all the mouse V allele names.
+to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search. To achieve this, we first
+need to construct a character vector that contains all the allele names associated with human genes IGHV1-2, IGHV3-15,
+and IGHV4-4, together with all the mouse V allele names.
 
 _@Ollivier, @Mike: We need a sentence or two here to explain/motivate why we're doing this._
 
