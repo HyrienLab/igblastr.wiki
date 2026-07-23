@@ -61,7 +61,7 @@ combine_germline_dbs(db_name, db_name1, db_name2, suffix1="_Hs", suffix2="_Mm")
 
 Select the new hybrid _germline database_ as the database to use
 with `igblastn()`:
-```{r}
+```r
 use_germline_db(db_name)
 
 list_germline_dbs()
@@ -84,11 +84,66 @@ list_germline_dbs()
 
 Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions so we're not using any C-region database for this analysis.
 
+### Restrict IgBLAST search to a predefined of germline genes
+
+The `igblastn` _standalone executable_ in standard IgBLAST allows one to restrict the search of the germline database to a
+set of allele names supplied by the user. This feature is also available in **igblastr** via the `germline_db_[VDJ]_seqidlist`
+arguments of the `igblastn()` function. Each of these arguments can take a list of gene allele names supplied either as a
+character vector or as the path to a file containing one allele name per line.
+
+For the analysis of the BCR sequences from project KJBA01 (heavy chain sequences), we want to restrict the search to human
+genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search. To achieve this, we need to construct
+a character vector containing all the allele names associated with human genes IGHV1-2, IGHV3-15, and IGHV4-4, and all the
+mouse V allele names.
+
+_@Ollivier, @Mike: We need a sentence or two here to explain/motivate why we're doing this._
+
+All the V allele names in a germline db can be obtained with:
+```r
+all_V_allele_names <- names(load_germline_sequences(db_name, region_types="V"))
+
+length(all_V_allele_names)
+# [1] 1595
+
+head(all_V_allele_names)
+# [1] "IGHV1-18*01_Hs" "IGHV1-18*02_Hs" "IGHV1-18*03_Hs" "IGHV1-18*04_Hs"
+# [5] "IGHV1-2*01_Hs"  "IGHV1-2*02_Hs" 
+
+tail(all_V_allele_names)
+# [1] "IGLV6*03_Mm"             "IGLV7*01_Mm"            
+# [3] "IGLV7*02_Mm"             "IGLV8*01_Mus_spretus_Mm"
+# [5] "IGLV8*01_Mm"             "IGLV8*02_Mm"            
+```
+
+To construct our restriction list, we use a regular expression that specifically matches the
+allele names associated with human genes IGHV1-2, IGHV3-15, and IGHV4-4. This approach assumes
+that all human V allele names are of the form `<GENEID>*<ALLELENUMBER>_Hs`:
+```r
+restricted_V_allele_names <- grep("^IGHV(1-2|3-15|4-4)\\*.*_Hs$", all_V_allele_names, value=TRUE)
+restricted_V_allele_names
+#  [1] "IGHV1-2*01_Hs"  "IGHV1-2*02_Hs"  "IGHV1-2*03_Hs"  "IGHV1-2*04_Hs" 
+#  [5] "IGHV1-2*05_Hs"  "IGHV1-2*06_Hs"  "IGHV1-2*07_Hs"  "IGHV1-2*08_Hs" 
+#  [9] "IGHV3-15*01_Hs" "IGHV3-15*02_Hs" "IGHV3-15*03_Hs" "IGHV3-15*04_Hs"
+# [13] "IGHV3-15*05_Hs" "IGHV3-15*06_Hs" "IGHV3-15*07_Hs" "IGHV3-15*08_Hs"
+# [17] "IGHV3-15*09_Hs" "IGHV4-4*01_Hs"  "IGHV4-4*02_Hs"  "IGHV4-4*03_Hs" 
+# [21] "IGHV4-4*04_Hs"  "IGHV4-4*05_Hs"  "IGHV4-4*06_Hs"  "IGHV4-4*07_Hs" 
+# [25] "IGHV4-4*08_Hs"  "IGHV4-4*09_Hs"  "IGHV4-4*10_Hs" 
+```
+
+Then we add all the mouse V allele names to the list:
+```r
+restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
+```
+
+We will use `restricted_V_allele_names` in the next section below when we analyze the heavy chain
+sequences.
+
 ### Call igblastn() on the sequences to analyze
 
 ```r
-## Analyse the heavy chain sequences (takes about 5 min):
-heavy_airr <- igblastn(heavy_sequences, num_alignments_V=1, num_alignments_D=1, num_alignments_J=1)
+## Analyse the heavy chain sequences (takes about 3-4 min):
+heavy_airr <- igblastn(heavy_sequences, germline_db_V_seqidlist=restricted_V_allele_names,
+                       num_alignments_V=1, num_alignments_D=1, num_alignments_J=1)
 
 ## Sanity check:
 table(heavy_airr$locus)
@@ -105,7 +160,7 @@ table(light_airr$locus)
 ```
 
 
-## 4. Visuzalize annotated sequences with igbrowser()
+## 4. Visualize annotated sequences with igbrowser()
 
 The `igbrowser()` function in **igblastr** can be used to display the annotated BCR sequences
 returned by `igblastn()` in a browser.  For each sequence, the V, D, and J segments are shown
@@ -151,14 +206,6 @@ table(extract_suffix(heavy_airr$j_call))
 Almost all heavy-chain sequences align to human V and J alleles. Most also
 align to human D alleles, with only a small fraction (about 1%) aligning to
 mouse D alleles instead.
-
-However it's worth noting that only a very small set of V genes are represented
-in this dataset:
-```r
-table(allele2gene(heavy_airr$v_call))  # 4 IGHV genes only
-# IGHV1-18  IGHV1-2 IGHV1-22 IGHV1-75 IGHV3-15  IGHV4-4 IGHV4-59 
-#        2     7428        1        1     8651    17274      107 
-```
 
 So do we really have enough evidence to support the claim that all IGH
 genes in this mouse have been replaced with IGH genes from human?
