@@ -137,7 +137,7 @@ Then we add all the mouse V allele names to the list:
 restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
 ```
 
-We we're going to use `restricted_V_allele_names` in the next section when we analyze the heavy chain
+We're going to use `restricted_V_allele_names` in the next section when we analyze the heavy chain
 sequences.
 
 ### Call igblastn() on the sequences to analyze
