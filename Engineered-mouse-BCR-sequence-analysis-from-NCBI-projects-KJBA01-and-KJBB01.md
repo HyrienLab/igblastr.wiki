@@ -162,7 +162,95 @@ table(light_airr$locus)
 ```
 
 
-## 4. Visualize annotated sequences with igbrowser()
+## 4. Working with the AIRR-formatted tibble returned by igblastn()
+
+### About AIRR-formatted tibbles
+
+`heavy_airr` and `light_airr` are tibbles formatted according to the [Rearrangement Schema](https://docs.airr-community.org/en/latest/datarep/rearrangements.html) from the AIRR Standards Working Group.
+
+Each tibble has one row per analyzed sequence and a set of standard columns:
+```r
+heavy_airr
+## A tibble: 33,464 × 96
+#    sequence_id    sequence sequence_aa locus stop_codon vj_in_frame v_frameshift
+#    <chr>          <chr>    <chr>       <chr> <lgl>      <lgl>       <lgl>       
+#  1 KJBA01000001.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  2 KJBA01000002.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  3 KJBA01000003.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  4 KJBA01000004.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  5 KJBA01000005.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  6 KJBA01000006.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  7 KJBA01000007.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  8 KJBA01000008.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+#  9 KJBA01000009.1 CAGGTGC… QVQLQESGPG… IGH   FALSE      TRUE        FALSE       
+# 10 KJBA01000010.1 CAGGTGC… QVQLQGSGPG… IGH   FALSE      TRUE        FALSE       
+# # ℹ 33,454 more rows
+# # ℹ 89 more variables: productive <lgl>, rev_comp <lgl>, complete_vdj <lgl>,
+# #   d_frame <lgl>, v_call <chr>, d_call <chr>, j_call <chr>,
+# #   sequence_alignment <chr>, germline_alignment <chr>,
+# #   sequence_alignment_aa <chr>, germline_alignment_aa <chr>,
+# #   v_alignment_start <int>, v_alignment_end <int>, d_alignment_start <int>,
+# #   d_alignment_end <int>, j_alignment_start <int>, j_alignment_end <int>, …
+# # ℹ Use `print(n = ...)` to see more rows
+```
+
+They have so many columns that it would be beyond the scope of this document to cover them all,
+so in the next section we'll just show a simple example that hopefully illustrates the kind of
+data extraction that can be performed.
+
+### A simple example
+
+Let's extract the V segment from each heavy sequence. We'll need to access the following
+columns in the `heavy_airr` tibble for that:
+- `sequence`: the input sequences (nucleotides);
+- `v_sequence_start`: the 1-based start position of the V segment w.r.t. each input sequence;
+- `v_sequence_end`: the 1-based end position of the V segment w.r.t. each input sequence.
+
+```r
+v_segments <- with(heavy_airr, substr(sequence, v_sequence_start, v_sequence_end))
+```
+
+`v_segments` is a character vector of length 33464 that contains the nucleotide sequence
+of the V segment for each heavy sequence.
+
+We can put the sequences in a DNAStringSet object from the **Biostrings** package with:
+```r
+v_segments <- DNAStringSet(v_segments)
+v_segments
+# DNAStringSet object of length 33464:
+#         width seq
+#     [1]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
+#     [2]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTATTGTGCGAGA
+#     [3]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
+#     [4]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
+#     [5]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
+#     ...   ... ...
+# [33460]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
+# [33461]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
+# [33462]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
+# [33463]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
+# [33464]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
+```
+
+To compute the amino acid sequences of the V segments:
+```r
+translate_codons(v_segments)
+# AAStringSet object of length 33464:
+#         width seq
+#     [1]    98 QVQLQESGPGLVKPSGTLSLTCAVSGGSISSR...VTISVDKSKNQFSLKLSSVTAADTAVYYCAR
+#     [2]    98 QVQLQESGPGLVKPSGTLSLTCAVSGGSISSS...VTISVDKSKNQFSLKLSSVTAADTAVYYCAR
+#     [3]    98 QVQLQESGPGLVKPSGTLSLTCAVSGGSISSS...VTISVDKSKNQFSLKLNSVTAADTAVYYCAR
+#     [4]    98 QVQLQESGPGLVKPSGTLSLTCAVSGGSISSS...VSISVDKSKNQFSLKLSSVTAADTAVYYCAR
+#     [5]    98 QVQLQESGPGLVKPSGTLSLTCAVSGDSINSS...VTISVDKSKNQFSLKLSSVTAADTAVYYCAR
+#     ...   ... ...
+# [33460]    97 QVQLQESGPGLVKPSETLSLTCPVSGGSISSY...VTISVDTSKNQFSLRLSSVTAADTAVYYCAR
+# [33461]    97 QVQLQESGPGLLKPSETLSLTCTVSGGSISTY...VTISVDTSKNQFSLRLSSVTAADTAVYYCAR
+# [33462]    97 QVQLQESGPGLVKPSETLSLTCTVSGGSISTY...VTISVDTSKNQFSLKLSSVTAADTAVYYCAR
+# [33463]    97 QVQLQESGPGLVKPSETLSLTCTVSGGSISTY...VTISVDTSKNQFSLKLSSVTAADTAVYYCAR
+# [33464]    97 QVQLQESGPGLVKPSETLSLTCTVSGGSISSY...VTISVDTSKNQFSLKLNSVTAADTAVYYCAR
+```
+
+### Visualize annotated sequences with igbrowser()
 
 The `igbrowser()` function in **igblastr** can be used to display the annotated BCR sequences
 returned by `igblastn()` in a browser.  For each sequence, the V, D, and J segments are shown
