@@ -194,29 +194,28 @@ heavy_airr
 # # ℹ Use `print(n = ...)` to see more rows
 ```
 
-They have so many columns that it would be beyond the scope of this document to cover them all,
-so in the next section we'll just show a simple example that hopefully illustrates the kind of
+They have so many columns that it would be beyond the scope of this document to cover them all.
+So in the next section we'll just show a simple example that hopefully illustrates the kind of
 data extraction that can be performed.
 
 ### A simple example
 
-Let's extract the V segment from each heavy sequence. We'll need to access the following
+Let's extract the V region from each heavy sequence. We'll need to access the following
 columns in the `heavy_airr` tibble for that:
 - `sequence`: the input sequences (nucleotides);
-- `v_sequence_start`: the 1-based start position of the V segment w.r.t. each input sequence;
-- `v_sequence_end`: the 1-based end position of the V segment w.r.t. each input sequence.
+- `v_sequence_start`: the 1-based start position of the V region w.r.t. each input sequence;
+- `v_sequence_end`: the 1-based end position of the V region w.r.t. each input sequence.
 
 ```r
-v_segments <- with(heavy_airr, substr(sequence, v_sequence_start, v_sequence_end))
+V_regions <- with(heavy_airr, substr(sequence, v_sequence_start, v_sequence_end))
 ```
 
-`v_segments` is a character vector of length 33464 that contains the nucleotide sequence
-of the V segment for each heavy sequence.
+`V_regions` is a character vector of length 33464 that contains the nucleotide sequence
+of the V region for each heavy sequence.
 
 We can put the sequences in a DNAStringSet object from the **Biostrings** package with:
 ```r
-v_segments <- DNAStringSet(v_segments)
-v_segments
+DNAStringSet(V_regions)
 # DNAStringSet object of length 33464:
 #         width seq
 #     [1]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
@@ -232,9 +231,18 @@ v_segments
 # [33464]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
 ```
 
-To compute the amino acid sequences of the V segments:
+Note that the above can also be obtained with:
 ```r
-translate_codons(v_segments)
+V_regions <- extract_sequence_region(heavy_airr, region_type="V")  # equivalent to the above
+DNAStringSet(V_regions)
+```
+
+`extract_sequence_region()` is a convenience function provided by **igblastr** to extract a region
+of interest from a set of analyzed sequences.
+
+It can also be used to extract the amino acid sequence of a region of interest:
+```r
+extract_sequence_region(heavy_airr, region_type="V", as.aa=TRUE)
 # AAStringSet object of length 33464:
 #         width seq
 #     [1]    98 QVQLQESGPGLVKPSGTLSLTCAVSGGSISSR...VTISVDKSKNQFSLKLSSVTAADTAVYYCAR
@@ -250,10 +258,12 @@ translate_codons(v_segments)
 # [33464]    97 QVQLQESGPGLVKPSETLSLTCTVSGGSISSY...VTISVDTSKNQFSLKLNSVTAADTAVYYCAR
 ```
 
+See `?extract_sequence_region` for more information.
+
 ### Visualize annotated sequences with igbrowser()
 
 The `igbrowser()` function in **igblastr** can be used to display the annotated BCR sequences
-returned by `igblastn()` in a browser.  For each sequence, the V, D, and J segments are shown
+returned by `igblastn()` in a browser.  For each sequence, the V, D, and J regions are shown
 as well as the FWR1-4 and CDR1-3 regions.
 
 For example, to display the first five annotated heavy sequences:
@@ -347,13 +357,13 @@ igblast_organisms:   human, mouse, rabbit, rat, rhesus_monkey
 **sessionInfo():**
 ```
 > sessionInfo()
-R version 4.6.0 beta (2026-04-16 r89899)
+R version 4.6.0 (2026-04-24)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 24.04.4 LTS
 
 Matrix products: default
-BLAS:   /home/hpages/R/R-4.6.r89899/lib/libRblas.so 
-LAPACK: /home/hpages/R/R-4.6.r89899/lib/libRlapack.so;  LAPACK version 3.12.1
+BLAS:   /home/hpages/R/R-4.6.0/lib/libRblas.so 
+LAPACK: /home/hpages/R/R-4.6.0/lib/libRlapack.so;  LAPACK version 3.12.1
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -371,21 +381,21 @@ attached base packages:
 [8] base     
 
 other attached packages:
-[1] igblastr_1.2.14     tibble_3.3.1        Biostrings_2.80.1  
-[4] Seqinfo_1.2.0       XVector_0.52.0      IRanges_2.46.0     
-[7] S4Vectors_0.50.1    BiocGenerics_0.58.1 generics_0.1.4     
+[1] igblastr_1.3.16      Biostrings_2.81.5    Seqinfo_1.3.0       
+[4] XVector_0.53.0       IRanges_2.47.2       S4Vectors_0.51.5    
+[7] BiocGenerics_0.59.10 generics_0.1.4       tibble_3.3.1        
 
 loaded via a namespace (and not attached):
  [1] jsonlite_2.0.0      compiler_4.6.0      crayon_1.5.3       
  [4] promises_1.5.0      Rcpp_1.1.2          xml2_1.6.0         
  [7] later_1.4.8         fastmap_1.2.0       R6_2.6.1           
-[10] curl_7.1.0          GenomeInfoDb_1.48.0 pillar_1.11.1      
+[10] curl_7.1.0          GenomeInfoDb_1.49.1 pillar_1.11.1      
 [13] R.utils_2.13.0      rlang_1.3.0         websocket_1.4.4    
 [16] otel_0.2.0          cli_3.6.6           magrittr_2.0.5     
 [19] ps_1.9.3            rvest_1.0.5         processx_3.9.0     
 [22] xtable_1.8-8        lifecycle_1.0.5     chromote_0.5.1     
 [25] R.methodsS3_1.8.2   R.oo_1.27.1         vctrs_0.7.3        
-[28] glue_1.8.1          httr_1.4.8          tools_4.6.0        
-[31] pkgconfig_2.0.3     UCSC.utils_1.8.0   
+[28] glue_1.8.1          httr_1.4.8          UCSC.utils_1.9.0   
+[31] tools_4.6.0         pkgconfig_2.0.3    
 ```
 
