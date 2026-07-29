@@ -9,9 +9,10 @@ To illustrate this, we're going to analyze BCR sequences from NCBI projects KJBA
 - https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBA01 (33464 heavy chain sequences)
 - https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBB01 (33464 light chain sequences)
 
-These BCR sequences are from a possibly engineered mouse.
+These sequences were generated in a previously described experiment (Xie et al., 2025), summarized as follows:
+Germline or near-germline precursors of four HIV-1 broadly neutralizing antibody (bnAb) classes targeting distinct epitopes on the envelope glycoprotein (Env) trimer (BG18/V3-glycan, PCT64/V2-apex, VRC01/CD4bs, 10E8/MPER) were expressed from pre-rearranged heavy-chain knock-ins in four CD45.2 mouse strains (some with a light-chain knock-in, the remainder with endogenous mouse light chains). B cells from all four strains were co-transferred at low precursor frequency into CD45.1 recipients primed with the cognate germline-targeting immunogens, and antigen-specific CD45.2 cells were recovered after germinal-center entry and affinity maturation. Single-cell B cell receptor (BCR) sequencing generated the paired heavy- and light-chain variable-region sequences deposited in GenBank (KJBA01, heavy; KJBB01, light).
 
-The question we'll try to answer below is what loci/genes have been replaced
+The question we'll try to answer below is which loci/genes have been replaced
 with human loci/genes, if any.
 
 
@@ -398,4 +399,8 @@ loaded via a namespace (and not attached):
 [28] glue_1.8.1          httr_1.4.8          UCSC.utils_1.9.0   
 [31] tools_4.6.0         pkgconfig_2.0.3    
 ```
+
+## References
+
+Xie Z, Wang X, Yan Y, Steichen JM, Ma KM, Cottrell CA, Melzi E, Bottermann M, Villavicencio PM, Rantalainen K, Schiffner T, Warner JE, Weldon SR, Prum T, Ellis-Pugh JR, Torres JL, Jackson AM, Flynn CT, Ozorowski G, Himansu S, Carfi A, Ward AB, Nair U, Schief WR, Batista FD. Simultaneous priming of HIV broadly neutralizing antibody precursors to multiple epitopes by germline-targeting mRNA-LNP immunogens in mouse models. Sci Immunol. 2025 Oct 17;10(112):eadu7961. doi: 10.1126/sciimmunol.adu7961. Epub 2025 Oct 17. PMID: 41105753; PMCID: PMC12784461
 
