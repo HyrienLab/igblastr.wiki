@@ -404,3 +404,5 @@ loaded via a namespace (and not attached):
 
 Xie Z, Wang X, Yan Y, Steichen JM, Ma KM, Cottrell CA, Melzi E, Bottermann M, Villavicencio PM, Rantalainen K, Schiffner T, Warner JE, Weldon SR, Prum T, Ellis-Pugh JR, Torres JL, Jackson AM, Flynn CT, Ozorowski G, Himansu S, Carfi A, Ward AB, Nair U, Schief WR, Batista FD. Simultaneous priming of HIV broadly neutralizing antibody precursors to multiple epitopes by germline-targeting mRNA-LNP immunogens in mouse models. Sci Immunol. 2025 Oct 17;10(112):eadu7961. doi: 10.1126/sciimmunol.adu7961. Epub 2025 Oct 17. PMID: 41105753; PMCID: PMC12784461
 
+Schiffner, T., Phung, I., Ray, R. et al. Vaccination induces broadly neutralizing antibody precursors to HIV gp41. Nat Immunol 25, 1073–1082 (2024). https://doi.org/10.1038/s41590-024-01833-w
+
