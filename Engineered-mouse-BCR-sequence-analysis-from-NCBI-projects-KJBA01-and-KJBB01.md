@@ -348,13 +348,9 @@ We now examine the BCR data set of Xie et al. (2025), introduced above, in finer
 ```r
 # precursor_classify.R
 
-# duff august 6 2026
-
-# classify BCR sequences from Xie_Bastista_2025_multiple_epitope_priming_mouse
+# Classify BCR sequences from Xie_Bastista_2025_multiple_epitope_priming_mouse
 # to their corresponding precursor classes and identify their heavy- and light-chain 
-# knock-in status
-
-setwd("~/Desktop/BATISTA_IMAC")
+# knock-in status.
 
 # if (!require("BiocManager", quietly=TRUE))
 #    install.packages("BiocManager")
@@ -369,8 +365,8 @@ library(igblastr)
 
 list_germline_dbs()
 
-db_name1 <- install_IMGT_germline_db("202614-2", "Homo_sapiens")
-db_name2 <- install_IMGT_germline_db("202614-2", "Mus_musculus")
+db_name1 <- install_IMGT_germline_db("202614-2", "Homo_sapiens")              # drop in OGRDB HUMAN and C57 Black 6 Mouse here or keep as is
+db_name2 <- install_IMGT_germline_db("202614-2", "Mus_musculus")              #  for continuity of previous example
 db_name <- "comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL"
 combine_germline_dbs(db_name, db_name1, db_name2, suffix1="_Hs", suffix2="_Mm")
 
@@ -384,7 +380,7 @@ AIRR_heavy_df <- igblastn(query, num_alignments_V=1)    #...about 9 minutes
 
 # =============================================================================
 # Classify AIRR sequences to germline precursors usign min Levenshtein distance
-# Classes: BG18 (via BG18 igl), PCT64 (via PCT64 LMCA), VRC01 (via CLK09 gl), 10E8 (via HuGL18 gl CDR3)
+# Classes: BG18 (via BG18 igl), PCT64 (via PCT64 LMCA), VRC01 (via CLK09 gl), 10E8 (via HuGL18 gl)
 # =============================================================================
 
 # ---- Dependencies -----------------------------------------------------------
@@ -403,7 +399,7 @@ PCT64_LMCA_HC <- "EVQLVESGGGLVKPGGSLRLSCAASGFTFSNAWMSWVRQAPGKGLEWVGRIKSKTDGGTTDY
 CLK09_gl_HC   <- "QVQLVQSGAEVKKPGASVKVSCKASGYTFTGYYMHWVRQAPGQGLEWMGWINPNSGGTNYAQKFQGRVTMTRDTSISTAYMELSRLRSDDTAVYYCARVEGLWFGEKKTFDIWGQGTMVTVSS"  # -> class "VRC01"
 HuGL18_HC     <- "QVQLQESGPGLVKPSETLSLTCTVSGGSISSYYWSWIRQPPGKGLEWIGYIYYSGSTNYNPSLKSRVTISVDTSKNQFSLKLSSVTAADTAVYYCAREPPYYDFWSGLSMGVGAFDIWGQGTMVTVSS" #-- class "10E8"
 
-# ---- 2. Build precursor_score_df --------------------------------------------
+#---- 1. BUILD PRECURSOR_SCORE_DF (heavy chain only)--------
 
 id_cols <- intersect(
   c("sequence_id", "sequence_aa", "v_call"),
@@ -423,7 +419,7 @@ precursor_score_df <- precursor_score_df %>%
   )  %>%
   rename(v_call_heavy = v_call)
 
-# ---- 3. Levenshtein distances -----------------------------------------------
+#---- 2. LEVENSHTEIN DISTANCES--------
 # method = "lv" is the (unweighted) Levenshtein edit distance.
 # Full-length heavy-chain comparisons use the sequence_aa column.
 precursor_score_df$lev_BG18_iGL   <- stringdist(AIRR_heavy_df$sequence_aa, BG18_iGL_HC,   method = "lv")
@@ -431,7 +427,7 @@ precursor_score_df$lev_PCT64_LMCA <- stringdist(AIRR_heavy_df$sequence_aa, PCT64
 precursor_score_df$lev_CLK09_gl   <- stringdist(AIRR_heavy_df$sequence_aa, CLK09_gl_HC,   method = "lv")
 precursor_score_df$lev_HuGL18     <- stringdist(AIRR_heavy_df$sequence_aa, HuGL18_HC, method = "lv")
 
-# ---- 4. Classification ------------------------------------------------------
+#---- 3. CLASSIFICATION ------------------------------------------------------
 # Map each full-length distance column to its class label.
 full_cols   <- c(lev_BG18_iGL = "BG18_iGL", lev_PCT64_LMCA = "PCT64_LMCA", lev_CLK09_gl = "CLK09_gl", lev_HuGL18 = "HuGL18")
 full_mat    <- as.matrix(precursor_score_df[, names(full_cols)])
@@ -444,7 +440,7 @@ precursor_score_df$min_lev_value <- full_mat[cbind(seq_len(nrow(full_mat)), min_
 
 table(precursor_score_df$min_lev)
 
-# ---- 5. Light chain -----------------------------------------------
+# ---- 4. LIGHT CHAIN -----------------------------------------------
 
 query <- "KJBB01.1.fsa_nt_light.fasta"
 
@@ -470,13 +466,25 @@ precursor_score_with_light_df <- precursor_score_df %>%
   ) %>%
   select(-.key)
 
-#-----------6.Summary-------
+
+#---- 5. SUMMARY--------
 
 write.table(precursor_score_with_light_df, file = "precursor_classify.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
 
 # light-chain v_call species assignment for each classified precursor
 table(precursor_score_with_light_df$min_lev, precursor_score_with_light_df$light_chain_species, useNA = "ifany")
 ```
+This yields:
+```r
+             Human Mouse
+  BG18_iGL       2 17272
+  CLK09_gl    5931  1501
+  HuGL18         1   106
+  PCT64_LMCA  1014  7637
+```
+
+The distribution of light-chain species calls across precursor classes is broadly consistent with the design of the engineered mice described in Xie et al. (2025). BG18-class cells, which carry no human light-chain knock-in, are called mouse in 17,272 of 17,274 sequences (99.99%), placing an upper bound of ~0.01% on the false-human rate of the species caller. PCT64-class cells, a designed mixture of light-chain knock-in and non-knock-in animals, are called human in 1,014 of 8,651 sequences (11.7%). For the VRC01 class (CLK09_gl precursor), where all cells carry a human light-chain knock-in, 5,931 of 7,432 sequences (79.8%) yield a human light chain. We attribute the remaining 1,501 mouse calls to incomplete allelic exclusion. The knock-in is present on only one of the two chromosomes, so preferential expression of the human light chain depends on the pre-rearranged transgene being transcribed before the endogenous locus completes V–J recombination; the endogenous allele occasionally wins this kinetic race. Escape from exclusion is well documented to be more frequent at light-chain than at heavy-chain loci [cite?].
+
 
 
 ## 6. igblast_info()/sessionInfo()
