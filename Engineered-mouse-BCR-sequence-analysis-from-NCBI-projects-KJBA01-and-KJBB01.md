@@ -341,6 +341,143 @@ table(light_airr$locus, extract_suffix(light_airr$j_call))
 What do we learn from this? That the IGL locus of this mouse was not engineered but
 that its IGK locus was "partially" engineered?
 
+### Precursor classification and knock-in status
+
+We now examine the BCR data set of Xie et al. (2025), introduced above, in finer detail. Our aim is to assign a knock-in status to each of the 33,464 paired heavy/light-chain sequences. These sequences derive from engineered naive B cells carrying a pre-recombined human VDJ heavy chain encoding a bnAb precursor, which subsequently underwent affinity maturation. Each knocked-in heavy chain belongs to one of four bnAb classes: BG18, PCT64, VRC01, or 10E8. VRC01-class cells also carry a knocked-in human light chain; PCT64-class cells may or may not; BG18- and 10E8-class cells retain the endogenous mouse light chain. We therefore define knock-in status as the pair (bnAb class, light-chain species) and determine it in two steps: (1) assign each heavy chain to the bnAb class whose precursor sequence lies at the smallest Levenshtein (edit) distance (the four precursor heavy-chain sequences are reported by Xie et al.); and (2) assign the light-chain species from its V-gene call, obtained by aligning to a combined human and mouse germline database with igblastr.
+
+```r
+# precursor_classify.R
+
+# duff august 6 2026
+
+# classify BCR sequences from Xie_Bastista_2025_multiple_epitope_priming_mouse
+# to their corresponding precursor classes and identify their heavy- and light-chain 
+# knock-in status
+
+setwd("~/Desktop/BATISTA_IMAC")
+
+# if (!require("BiocManager", quietly=TRUE))
+#    install.packages("BiocManager")
+#  BiocManager::install("igblastr")
+
+library(igblastr)
+
+# if (!has_igblast())
+#   install_igblast()
+
+# igblast_info()
+
+list_germline_dbs()
+
+db_name1 <- install_IMGT_germline_db("202614-2", "Homo_sapiens")
+db_name2 <- install_IMGT_germline_db("202614-2", "Mus_musculus")
+db_name <- "comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL"
+combine_germline_dbs(db_name, db_name1, db_name2, suffix1="_Hs", suffix2="_Mm")
+
+use_germline_db(db_name)
+
+query <- "KJBA01.1.fsa_nt_heavy.fasta"
+
+AIRR_heavy_df <- igblastn(query, num_alignments_V=1)    #...about 9 minutes
+
+#--------------
+
+# =============================================================================
+# Classify AIRR sequences to germline precursors usign min Levenshtein distance
+# Classes: BG18 (via BG18 igl), PCT64 (via PCT64 LMCA), VRC01 (via CLK09 gl), 10E8 (via HuGL18 gl CDR3)
+# =============================================================================
+
+# ---- Dependencies -----------------------------------------------------------
+# install.packages(c("stringdist", "dplyr"))
+
+library(stringdist)
+library(dplyr)
+
+# ---- 1. PRECURSOR REFERENCE SEQUENCES (heavy chain only)--------
+#  BG18_iGL_HC, PCT64_LMCA_HC, CLK09_gl_HC, and HuGL18_gl_CDR3 are provided in Figure S15
+#  in Xie_Bastista_2025 supplement. 
+#  HuGL18_HC is provided by Supplemental Table 1 of Schiffner_Schief_2024 (Human Naive tab, MPER-018)
+
+BG18_iGL_HC   <- "QVQLQESGPGLVKPSGTLSLTCAVSGGSISSSNWWSVRQPPGKGLEWIGEIYHSGSTNYNPSLKSRVTISVDKSKNQFSLKLSSVTAADTAVYYCARNAITIFGVVALGEYYYYGMDVWGQGTTVTVSS"  # -> class "BG18"
+PCT64_LMCA_HC <- "EVQLVESGGGLVKPGGSLRLSCAASGFTFSNAWMSWVRQAPGKGLEWVGRIKSKTDGGTTDYAAPVKGRFTISRDDSKNTLYLQMNSLKTEDTAVYYCTTGVETYDFWSGYDDHYYDYYFRDVWGKGTTVTVSS"  # -> class "PCT64"
+CLK09_gl_HC   <- "QVQLVQSGAEVKKPGASVKVSCKASGYTFTGYYMHWVRQAPGQGLEWMGWINPNSGGTNYAQKFQGRVTMTRDTSISTAYMELSRLRSDDTAVYYCARVEGLWFGEKKTFDIWGQGTMVTVSS"  # -> class "VRC01"
+HuGL18_HC     <- "QVQLQESGPGLVKPSETLSLTCTVSGGSISSYYWSWIRQPPGKGLEWIGYIYYSGSTNYNPSLKSRVTISVDTSKNQFSLKLSSVTAADTAVYYCAREPPYYDFWSGLSMGVGAFDIWGQGTMVTVSS" #-- class "10E8"
+
+# ---- 2. Build precursor_score_df --------------------------------------------
+
+id_cols <- intersect(
+  c("sequence_id", "sequence_aa", "v_call"),
+  colnames(AIRR_heavy_df)
+)
+
+precursor_score_df <- AIRR_heavy_df[, id_cols, drop = FALSE]
+
+#add heavy-chain v call species column
+precursor_score_df <- precursor_score_df %>%
+  mutate(
+    species_heavy = case_when(
+      grepl("_Hs", v_call, fixed = TRUE) ~ "Human",
+      grepl("_Mm", v_call, fixed = TRUE) ~ "Mouse",
+      TRUE                               ~ NA_character_
+    )
+  )  %>%
+  rename(v_call_heavy = v_call)
+
+# ---- 3. Levenshtein distances -----------------------------------------------
+# method = "lv" is the (unweighted) Levenshtein edit distance.
+# Full-length heavy-chain comparisons use the sequence_aa column.
+precursor_score_df$lev_BG18_iGL   <- stringdist(AIRR_heavy_df$sequence_aa, BG18_iGL_HC,   method = "lv")
+precursor_score_df$lev_PCT64_LMCA <- stringdist(AIRR_heavy_df$sequence_aa, PCT64_LMCA_HC, method = "lv")
+precursor_score_df$lev_CLK09_gl   <- stringdist(AIRR_heavy_df$sequence_aa, CLK09_gl_HC,   method = "lv")
+precursor_score_df$lev_HuGL18     <- stringdist(AIRR_heavy_df$sequence_aa, HuGL18_HC, method = "lv")
+
+# ---- 4. Classification ------------------------------------------------------
+# Map each full-length distance column to its class label.
+full_cols   <- c(lev_BG18_iGL = "BG18_iGL", lev_PCT64_LMCA = "PCT64_LMCA", lev_CLK09_gl = "CLK09_gl", lev_HuGL18 = "HuGL18")
+full_mat    <- as.matrix(precursor_score_df[, names(full_cols)])
+
+# min_lev: class with the SMALLEST full-length distance (among BG18/PCT64/VRC01/10E8 class precursors).
+min_idx                    <- max.col(-full_mat, ties.method = "first")  # argmin per row
+precursor_score_df$min_lev <- unname(full_cols[min_idx])
+# keep the winning distance value too.
+precursor_score_df$min_lev_value <- full_mat[cbind(seq_len(nrow(full_mat)), min_idx)]
+
+table(precursor_score_df$min_lev)
+
+# ---- 5. Light chain -----------------------------------------------
+
+query <- "KJBB01.1.fsa_nt_light.fasta"
+
+AIRR_light_df <- igblastn(query, num_alignments_V=1)  #...about 9 minutes
+
+# merge v_call from AIRR_light with precursor_score dataframe by prefix-stripped sequence_id
+
+strip5 <- function(x) substring(x, 6)
+
+precursor_score_with_light_df <- precursor_score_df %>%
+  mutate(.key = strip5(sequence_id)) %>%
+  left_join(
+    AIRR_light_df %>%
+      transmute(.key = strip5(sequence_id), v_call_light = v_call),
+    by = ".key"
+  ) %>%
+  mutate(
+    light_chain_species = case_when(
+      grepl("_Hs$", v_call_light) ~ "Human",
+      grepl("_Mm$", v_call_light) ~ "Mouse",
+      TRUE                        ~ NA_character_
+    )
+  ) %>%
+  select(-.key)
+
+#-----------6.Summary-------
+
+write.table(precursor_score_with_light_df, file = "precursor_classify.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
+
+# light-chain v_call species assignment for each classified precursor
+table(precursor_score_with_light_df$min_lev, precursor_score_with_light_df$light_chain_species, useNA = "ifany")
+```
+
 
 ## 6. igblast_info()/sessionInfo()
 
