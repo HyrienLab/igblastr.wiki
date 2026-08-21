@@ -146,8 +146,8 @@ human_D_alleles <- load_germline_sequences(db_name1, region_types="D")
 Compute two Levenshtein distance matrices: one between the 24 called mouse D alleles and the human D alleles,
 and one between the 37 uncalled mouse D alleles and the human D alleles:
 ```r
-ldmat1 <- adist(as.character(called_mouse_D_alleles), as.character(human_D_alleles))
-ldmat2 <- adist(as.character(uncalled_mouse_D_alleles), as.character(human_D_alleles))
+levmat1 <- adist(as.character(called_mouse_D_alleles), as.character(human_D_alleles))
+levmat2 <- adist(as.character(uncalled_mouse_D_alleles), as.character(human_D_alleles))
 ```
 
 Levenshtein distance from each mouse D allele to its closest human D allele:
@@ -155,8 +155,8 @@ Levenshtein distance from each mouse D allele to its closest human D allele:
 library(matrixStats)
 
 ## From each called mouse D allele to its closest human D allele:
-ld1 <- rowMins(ldmat1)
-ld1
+lev1 <- rowMins(levmat1)
+lev1
 #   IGHD3-1*01   IGHD3-3*01   IGHD4-1*01   IGHD6-1*01   IGHD2-1*01 IGHD6-1-1*01 
 #            6            6            2           14            4           14 
 #   IGHD1-1*01  IGHD2-10*01   IGHD1-3*01   IGHD3-2*01   IGHD4-1*02   IGHD1-1*02 
@@ -167,8 +167,8 @@ ld1
 #           14           14            6            6            6            7 
 
 ## From each uncalled mouse D allele to its closest human D allele:
-ld2 <- rowMins(ldmat2)
-ld2
+lev2 <- rowMins(levmat2)
+lev2
 #  IGHD2-11*01  IGHD2-11*02  IGHD2-12*01  IGHD2-15*01   IGHD2-3*01   IGHD2-6*01 
 #            6            5           12            6            5            4 
 #   IGHD2-7*01   IGHD2-8*01   IGHD2-9*01   IGHD2-9*02   IGHD3-2*02 IGHD5-1-1*01 
@@ -188,11 +188,11 @@ ld2
 Average Levenshtein distance to the closest human D allele:
 ```r
 ## For the 24 called mouse D alleles:
-mean(ld1)
+mean(lev1)
 # [1] 7.166667
 
 ## For the 37 uncalled mouse D alleles:
-mean(ld2)
+mean(lev2)
 # [1] 9.216216
 ```
 
@@ -206,10 +206,10 @@ The two plots above were obtained with:
 ```r
 library(ggplot2)
 
-maxcount <- max(table(ld1), table(ld2))
-all_levels <- as.character(0:max(ld1, ld2))
-d1 <- factor(ld1, levels=all_levels)
-d2 <- factor(ld2, levels=all_levels)
+maxcount <- max(table(lev1), table(lev2))
+all_levels <- as.character(0:max(lev1, lev2))
+d1 <- factor(lev1, levels=all_levels)
+d2 <- factor(lev2, levels=all_levels)
 
 plot_distance_hist <- function(d, maxcount, ytitle)
 {
