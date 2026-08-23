@@ -49,14 +49,33 @@ library(igblastr)
 
 ### Create the hybrid germline database
 
+The **igblastr** package includes a set of preinstalled IgBLAST-compatible _germline databases_ for human,
+mouse, rainbow trout, and rhesus monkey that were obtained from the OGRDB database (AIRR community):
+```r
+list_germline_dbs()
+#  db_name                                       V  D  J intdata auxdata  
+#  _OGRDB.human.IGH+IGK+IGL.202410             342 31 23    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202410.src         354 33 24    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202605             367 31 23    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202605.src         379 33 24    TRUE    TRUE  
+#  _OGRDB.mouse.C57BL_6J.IGH+IGK+IGL.202410    196  8 22    TRUE    TRUE  
+#  _OGRDB.mouse.CAST_EiJ.IGH+IGK+IGL.202603    184  9 22    TRUE    TRUE  
+#  _OGRDB.mouse.LEWES_EiJ.IGH+IGK+IGL.202603   169 11 22    TRUE    TRUE  
+#  _OGRDB.mouse.MSM_MsJ.IGH+IGK+IGL.202603     172  9 22    TRUE    TRUE  
+#  _OGRDB.mouse.NOD_ShiLtJ.IGH+IGK+IGL.202205  149  9 22    TRUE    TRUE  
+#  _OGRDB.mouse.PWD_PhJ.IGH+IGK+IGL.202410     184 10 22    TRUE    TRUE  
+#  _OGRDB.rainbow_trout.IGH.202606              81 26 18    TRUE    TRUE  
+#  _OGRDB.rhesus_monkey.IGH+IGK+IGL.202602    2294 72 39    TRUE    TRUE  
+```
+
 For this analysis, we create a hybrid _germline database_ by combining
-_germline databases_ from human and mouse. Note that allele names are not
+_germline databases_ from human and mouse C57BL/6J. Note that allele names are not
 unique across species, so we add suffixes to the human and mouse allele names
 to avoid name clashes (e.g., `IGHV2-5*01_Hs` vs. `IGHV2-5*01_Mm`):
 ```r
-db_name1 <- install_IMGT_germline_db("202614-2", "Homo_sapiens")
-db_name2 <- install_IMGT_germline_db("202614-2", "Mus_musculus")
-db_name <- "comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL"
+db_name1 <- "_OGRDB.human.IGH+IGK+IGL.202605"
+db_name2 <- "_OGRDB.mouse.C57BL_6J.IGH+IGK+IGL.202410"
+db_name <- "comb.OGRDB.human+mouse.IGH+IGK+IGL"
 combine_germline_dbs(db_name, db_name1, db_name2, suffix1="_Hs", suffix2="_Mm")
 ```
 
@@ -78,75 +97,17 @@ list_germline_dbs()
 #  _OGRDB.mouse.PWD_PhJ.IGH+IGK+IGL.202410     184  10  22    TRUE    TRUE  
 #  _OGRDB.rainbow_trout.IGH.202606              81  26  18    TRUE    TRUE  
 #  _OGRDB.rhesus_monkey.IGH+IGK+IGL.202602    2294  72  39    TRUE    TRUE  
-#  IMGT-202614-2.Homo_sapiens.IGH+IGK+IGL      730  48  35    TRUE    TRUE  
-#  IMGT-202614-2.Mus_musculus.IGH+IGK+IGL      865  61  27    TRUE    TRUE  
-#  comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL 1595 109  62    TRUE    TRUE *
+#  comb.OGRDB.human+mouse.IGH+IGK+IGL          538  39  45    TRUE    TRUE *
 ```
 
 Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions
 so we're not using any C-region database for this analysis.
 
-### Restrict IgBLAST search to a subset of germline genes
-
-The `igblastn` _standalone executable_ in standard IgBLAST allows one to restrict the search of
-the _germline database_ to a set of allele names supplied by the user. This feature is also available in **igblastr**
-via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Each of these arguments can take a list
-of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
-
-We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy chain sequences)
-to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search.
-
-_@Ollivier, @Mike: We need a sentence or two here to explain/motivate why we're doing this._
-
-To achieve this, we first need to construct a character vector that contains all the allele names associated with
-human genes IGHV1-2, IGHV3-15, and IGHV4-4, together with all the mouse V allele names.
-
-All the V allele names in a germline db can be obtained with:
-```r
-all_V_allele_names <- names(load_germline_sequences(db_name, region_types="V"))
-
-length(all_V_allele_names)
-# [1] 1595
-
-head(all_V_allele_names)
-# [1] "IGHV1-18*01_Hs" "IGHV1-18*02_Hs" "IGHV1-18*03_Hs" "IGHV1-18*04_Hs"
-# [5] "IGHV1-2*01_Hs"  "IGHV1-2*02_Hs" 
-
-tail(all_V_allele_names)
-# [1] "IGLV6*03_Mm"             "IGLV7*01_Mm"            
-# [3] "IGLV7*02_Mm"             "IGLV8*01_Mus_spretus_Mm"
-# [5] "IGLV8*01_Mm"             "IGLV8*02_Mm"            
-```
-
-To construct our restriction list, we use a regular expression that specifically matches the
-allele names associated with human genes IGHV1-2, IGHV3-15, and IGHV4-4. This approach assumes
-that all human V allele names are of the form `<GENE ID>*<ALLELE NUMBER>_Hs`:
-```r
-restricted_V_allele_names <- grep("^IGHV(1-2|3-15|4-4)\\*.*_Hs$", all_V_allele_names, value=TRUE)
-restricted_V_allele_names
-#  [1] "IGHV1-2*01_Hs"  "IGHV1-2*02_Hs"  "IGHV1-2*03_Hs"  "IGHV1-2*04_Hs" 
-#  [5] "IGHV1-2*05_Hs"  "IGHV1-2*06_Hs"  "IGHV1-2*07_Hs"  "IGHV1-2*08_Hs" 
-#  [9] "IGHV3-15*01_Hs" "IGHV3-15*02_Hs" "IGHV3-15*03_Hs" "IGHV3-15*04_Hs"
-# [13] "IGHV3-15*05_Hs" "IGHV3-15*06_Hs" "IGHV3-15*07_Hs" "IGHV3-15*08_Hs"
-# [17] "IGHV3-15*09_Hs" "IGHV4-4*01_Hs"  "IGHV4-4*02_Hs"  "IGHV4-4*03_Hs" 
-# [21] "IGHV4-4*04_Hs"  "IGHV4-4*05_Hs"  "IGHV4-4*06_Hs"  "IGHV4-4*07_Hs" 
-# [25] "IGHV4-4*08_Hs"  "IGHV4-4*09_Hs"  "IGHV4-4*10_Hs" 
-```
-
-Then we add all the mouse V allele names to the list:
-```r
-restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
-```
-
-We're going to use `restricted_V_allele_names` in the next section when we analyze the heavy chain
-sequences.
-
 ### Call igblastn() on the sequences to analyze
 
 ```r
 ## Analyse the heavy chain sequences (takes about 3-4 min):
-AIRR_heavy_df <- igblastn(heavy_sequences, germline_db_V_seqidlist=restricted_V_allele_names,
-                          num_alignments_V=1, num_alignments_D=1, num_alignments_J=1)
+AIRR_heavy_df <- igblastn(heavy_sequences, num_alignments_V=1)
 
 ## Sanity check:
 table(AIRR_heavy_df$locus)
@@ -154,7 +115,7 @@ table(AIRR_heavy_df$locus)
 # 33464 
 
 ## Analyse the light chain sequences (takes about 2-3 min):
-AIRR_light_df <- igblastn(light_sequences, num_alignments_V=1, num_alignments_D=1, num_alignments_J=1)
+AIRR_light_df <- igblastn(light_sequences, num_alignments_V=1)
 
 ## Sanity check:
 table(AIRR_light_df$locus)
@@ -345,21 +306,6 @@ that its IGK locus was "partially" engineered?
 ## 6. Precursor classification and knock-in status
 
 We now examine the BCR data set of Xie et al. (2025), introduced above, in finer detail. Our aim is to assign a knock-in status to each of the 33,464 paired heavy/light-chain sequences. These sequences derive from engineered naive B cells carrying a pre-recombined human VDJ heavy chain encoding a bnAb precursor, which subsequently underwent affinity maturation. Each knocked-in heavy chain belongs to one of four bnAb classes: BG18, PCT64, VRC01, or 10E8. VRC01-class cells also carry a knocked-in human light chain; PCT64-class cells may or may not; BG18- and 10E8-class cells retain the endogenous mouse light chain. We therefore define knock-in status as the pair (bnAb class, light-chain organism) and determine it in two steps: (1) assign each heavy chain to the bnAb class whose precursor sequence lies at the smallest Levenshtein (edit) distance (the four precursor heavy-chain sequences are reported by Xie et al.); and (2) assign the light-chain organism from its V-gene call, obtained by aligning to a combined human and mouse germline database with igblastr.
-
-_This code chunk repeats what was done in section 3. above so needs to go away_
-
-```r
-list_germline_dbs()
-
-db_name1 <- install_IMGT_germline_db("202614-2", "Homo_sapiens")              # drop in OGRDB HUMAN and C57 Black 6 Mouse here or keep as is
-db_name2 <- install_IMGT_germline_db("202614-2", "Mus_musculus")              #  for continuity of previous example
-db_name <- "comb.IMGT-202614-2.human+mouse.IGH+IGK+IGL"
-combine_germline_dbs(db_name, db_name1, db_name2, suffix1="_Hs", suffix2="_Mm")
-
-use_germline_db(db_name)
-
-AIRR_heavy_df <- igblastn(heavy_sequences, num_alignments_V=1)
-```
 
 ### 6.1. Precursor reference sequences (heavy chain only)
 
