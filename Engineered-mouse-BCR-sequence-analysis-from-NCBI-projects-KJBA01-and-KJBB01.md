@@ -418,7 +418,7 @@ table(precursor_classify$min_lev, precursor_classify$species_light)
 The distribution of light-chain species calls across precursor classes is broadly consistent with the design of the engineered mice described in Xie et al. (2025). BG18-class cells, which carry no human light-chain knock-in, are called mouse in 17,271 of 17,274 sequences (99.98%), placing an upper bound of ~0.02% on the false-human rate of the species caller. PCT64-class cells, a designed mixture of light-chain knock-in and non-knock-in animals, are called human in 1,014 of 8,651 sequences (11.7%). For the VRC01 class (CLK09_gl precursor), where all cells carry a human light-chain knock-in, 5,931 of 7,432 sequences (79.8%) yield a human light chain. We attribute the remaining 1,501 mouse calls to incomplete allelic exclusion. The knock-in is present on only one of the two chromosomes, so preferential expression of the human light chain depends on the pre-rearranged transgene being transcribed before the endogenous locus completes V–J recombination; the endogenous allele occasionally wins this kinetic race. Escape from exclusion is well documented to be more frequent at light-chain than at heavy-chain loci [cite?].
 
 
-## 7. igblast_info()/sessionInfo()
+## 6. igblast_info()/sessionInfo()
 
 **igblast_info():**
 ```
