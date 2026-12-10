@@ -1,19 +1,15 @@
 ## 1. Introduction
 
-The `combine_germline_dbs()` function in **igblastr** can be used to combine two
-existing _germline databases_, typically (but not necessarily) from two different
-organisms. This can be useful to analyze BCR sequences from a hybrid organism
-like a humanized mouse.
+The `combine_germline_dbs()` function in **igblastr** merges two _germline reference libraries_ (germline databases), often from different species or strains such as humanized-mouse or xenograft models. 
 
-To illustrate this, we're going to analyze BCR sequences from NCBI projects KJBA01 and KJBB01:
-- https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBA01 (33464 heavy-chain sequences)
-- https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBB01 (33464 light-chain sequences)
+Here, we demonstrate this workflow on 33,464 paired heavy- and light-chain BCR sequences (66,928 sequences total) from NCBI WGS projects KJBA01 and KJBB01:
+- https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBA01 (33,464 heavy-chain sequences)
+- https://www.ncbi.nlm.nih.gov/Traces/wgs/KJBB01 (33,464 light-chain sequences)
 
-These sequences were generated in a previously described experiment (Xie et al., 2025), summarized as follows:
-Germline or near-germline precursors of four HIV-1 broadly neutralizing antibody (bnAb) classes targeting distinct epitopes on the envelope glycoprotein (Env) trimer (BG18/V3-glycan, PCT64/V2-apex, VRC01/CD4bs, 10E8/MPER) were expressed from pre-rearranged heavy-chain knock-ins in four CD45.2 mouse strains (some strains with a light-chain knock-in as well, the remainder with endogenous mouse light chains). B cells from all four strains were co-transferred at low precursor frequency into CD45.1 recipients primed with the cognate germline-targeting immunogens, and antigen-specific CD45.2 cells were recovered after germinal-center entry and affinity maturation. Single-cell B cell receptor (BCR) sequencing generated the paired heavy- and light-chain variable-region sequences deposited in GenBank (KJBA01, heavy; KJBB01, light).
+These sequences came from Xie et al. (2025):
+four humanized knock-in mouse strains expressing germline or near-germline precursors of four HIV-1 broadly neutralizing antibody (bnAb) classes targeting distinct epitopes on the envelope glycoprotein (Env) trimer—BG18 (V3-glycan), PCT64 (V2-apex), VRC01 (CD4-binding site), and 10E8 (membrane-proximal external region)—were engineered with pre-rearranged human heavy-chain sequences alongside either human knock-in or endogenous mouse light chains. B cells from all four strains were co-transferred at low precursor frequency into CD45.1 recipients primed with the cognate germline-targeting immunogens, and antigen-specific CD45.2 cells were recovered after germinal-center entry and affinity maturation. Single-cell B cell receptor (BCR) sequencing generated the paired heavy- and light-chain variable-region sequences deposited in GenBank (KJBA01, heavy; KJBB01, light).
 
-The question we'll try to answer below is which loci/genes have been replaced
-with human loci/genes, if any.
+Below, we build a hybrid human–mouse germline library and use igblastn() to determine which V and J genes originate from human knock-ins versus endogenous mouse loci.
 
 
 ## 2. Fetch the BCR sequences to analyze
