@@ -81,36 +81,86 @@ with `igblastn()`:
 use_germline_db(db_name)
 
 list_germline_dbs()
-#  db_name                                       V   D   J intdata auxdata  
-#  _OGRDB.human.IGH+IGK+IGL.202410             342  31  23    TRUE    TRUE  
-#  _OGRDB.human.IGH+IGK+IGL.202410.src         354  33  24    TRUE    TRUE  
-#  _OGRDB.human.IGH+IGK+IGL.202605             367  31  23    TRUE    TRUE  
-#  _OGRDB.human.IGH+IGK+IGL.202605.src         379  33  24    TRUE    TRUE  
-#  _OGRDB.mouse.CAST_EiJ.IGH+IGK+IGL.202603    184   9  22    TRUE    TRUE  
-#  _OGRDB.mouse.LEWES_EiJ.IGH+IGK+IGL.202603   169  11  22    TRUE    TRUE  
-#  _OGRDB.mouse.MSM_MsJ.IGH+IGK+IGL.202603     172   9  22    TRUE    TRUE  
-#  _OGRDB.mouse.NOD_ShiLtJ.IGH+IGK+IGL.202205  149   9  22    TRUE    TRUE  
-#  _OGRDB.mouse.PWD_PhJ.IGH+IGK+IGL.202410     184  10  22    TRUE    TRUE  
-#  _OGRDB.rainbow_trout.IGH.202606              81  26  18    TRUE    TRUE  
-#  _OGRDB.rhesus_monkey.IGH+IGK+IGL.202602    2294  72  39    TRUE    TRUE  
-#  comb.OGRDB.human+mouse.IGH+IGK+IGL          538  39  45    TRUE    TRUE *
+#  db_name                                       V  D  J intdata auxdata  
+#  _OGRDB.human.IGH+IGK+IGL.202410             342 31 23    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202410.src         354 33 24    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202605             367 31 23    TRUE    TRUE  
+#  _OGRDB.human.IGH+IGK+IGL.202605.src         379 33 24    TRUE    TRUE  
+#  _OGRDB.mouse.C57BL_6J.IGH+IGK+IGL.202410    196  8 22    TRUE    TRUE  
+#  _OGRDB.mouse.CAST_EiJ.IGH+IGK+IGL.202603    184  9 22    TRUE    TRUE  
+#  _OGRDB.mouse.LEWES_EiJ.IGH+IGK+IGL.202603   169 11 22    TRUE    TRUE  
+#  _OGRDB.mouse.MSM_MsJ.IGH+IGK+IGL.202603     172  9 22    TRUE    TRUE  
+#  _OGRDB.mouse.NOD_ShiLtJ.IGH+IGK+IGL.202205  149  9 22    TRUE    TRUE  
+#  _OGRDB.mouse.PWD_PhJ.IGH+IGK+IGL.202410     184 10 22    TRUE    TRUE  
+#  _OGRDB.rainbow_trout.IGH.202606              81 26 18    TRUE    TRUE  
+#  _OGRDB.rhesus_monkey.IGH+IGK+IGL.202602    2294 72 39    TRUE    TRUE  
+#  comb.OGRDB.human+mouse.IGH+IGK+IGL          563 39 45    TRUE    TRUE *
 ```
 
 Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions
 so we're not using any C-region database for this analysis.
 
+### Restrict IgBLAST search to a subset of germline genes
+
+The `igblastn` _standalone executable_ in standard IgBLAST allows one to restrict the search of
+the _germline database_ to a set of allele names supplied by the user. This feature is also available in **igblastr**
+via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Each of these arguments can take a list
+of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
+
+We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy chain sequences)
+to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search.
+
+To achieve this, we first need to construct a character vector that contains all the allele names associated with
+human genes IGHV1-2, IGHV3-15, and IGHV4-4, together with all the mouse V allele names.
+
+All the V allele names in a germline db can be obtained with:
+```r
+all_V_allele_names <- names(load_germline_sequences(db_name, region_types="V"))
+
+length(all_V_allele_names)
+# [1] 563
+
+head(all_V_allele_names)
+# [1] "IGHV1-18*01_Hs" "IGHV1-18*03_Hs" "IGHV1-18*04_Hs" "IGHV1-2*02_Hs" 
+# [5] "IGHV1-2*04_Hs"  "IGHV1-2*05_Hs" 
+
+tail(all_V_allele_names)
+# [1] "IGLV8-61*01_Hs"   "IGLV8-61*02_Hs"   "IGLV9-49*01_Hs"   "IGLV0-DXAF*00_Mm"
+# [5] "IGLV0-TXCK*00_Mm" "IGLV0-ZZ4C*00_Mm"
+```
+
+To construct our restriction list, we use a regular expression that specifically matches the
+allele names associated with human genes IGHV1-2, IGHV3-15, and IGHV4-4. This approach assumes
+that all human V allele names are of the form `<GENE ID>*<ALLELE NUMBER>_Hs`:
+```r
+restricted_V_allele_names <- grep("^IGHV(1-2|3-15|4-4)\\*.*_Hs$", all_V_allele_names, value=TRUE)
+restricted_V_allele_names
+#  [1] "IGHV1-2*02_Hs"  "IGHV1-2*04_Hs"  "IGHV1-2*05_Hs"  "IGHV1-2*06_Hs" 
+#  [5] "IGHV1-2*07_Hs"  "IGHV3-15*01_Hs" "IGHV3-15*07_Hs" "IGHV4-4*01_Hs" 
+#  [9] "IGHV4-4*02_Hs"  "IGHV4-4*03_Hs"  "IGHV4-4*07_Hs"  "IGHV4-4*08_Hs" 
+# [13] "IGHV4-4*09_Hs"  "IGHV4-4*10_Hs"
+```
+
+Then we add all the mouse V allele names to the list:
+```r
+restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
+```
+
+We're going to use `restricted_V_allele_names` in the next section when we analyze the heavy chain
+sequences.
+
 ### Call igblastn() on the sequences to analyze
 
 ```r
-## Analyse the heavy-chain sequences (takes about 3-4 min):
-AIRR_heavy_df <- igblastn(heavy_sequences, num_alignments_V=1)
+## Analyse the heavy-chain sequences (takes about 90 s):
+AIRR_heavy_df <- igblastn(heavy_sequences, germline_db_V_seqidlist=restricted_V_allele_names, num_alignments_V=1)
 
 ## Sanity check:
 table(AIRR_heavy_df$locus)
 #   IGH 
 # 33464 
 
-## Analyse the light-chain sequences (takes about 2-3 min):
+## Analyse the light-chain sequences (takes about 90 s):
 AIRR_light_df <- igblastn(light_sequences, num_alignments_V=1)
 
 ## Sanity check:
@@ -118,6 +168,8 @@ table(AIRR_light_df$locus)
 #   IGK   IGL 
 # 32962   502 
 ```
+
+N.B.: The timings above are on a Dell XPS 15 laptop with 20 cores running Linux Ubuntu 26.04.
 
 
 ## 4. Working with the AIRR-formatted tibble returned by igblastn()
@@ -165,7 +217,7 @@ columns in the `AIRR_heavy_df` tibble for that:
 - `v_sequence_end`: the 1-based end position of the V region w.r.t. each input sequence.
 
 ```r
-V_regions <- with(AIRR_heavy_df, substr(sequence, v_sequence_start, v_sequence_end))
+V_regions <- with(AIRR_heavy_df, setNames(substr(sequence, v_sequence_start, v_sequence_end), sequence_id))
 ```
 
 `V_regions` is a character vector of length 33464 that contains the nucleotide sequence
@@ -175,18 +227,18 @@ We can put the sequences in a DNAStringSet object from the **Biostrings** packag
 ```r
 DNAStringSet(V_regions)
 # DNAStringSet object of length 33464:
-#         width seq
-#     [1]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
-#     [2]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTATTGTGCGAGA
-#     [3]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
-#     [4]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
-#     [5]   294 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGCGGACACGGCCGTGTATTACTGTGCGAGA
+#         width sequence                                      names               
+#     [1]   294 CAGGTGCAGCTGCAGGAGTCG...GCCGTGTATTACTGTGCGAGA KJBA01000001.1
+#     [2]   294 CAGGTGCAGCTGCAGGAGTCG...GCCGTGTATTATTGTGCGAGA KJBA01000002.1
+#     [3]   294 CAGGTGCAGCTGCAGGAGTCG...GCCGTGTATTACTGTGCGAGA KJBA01000003.1
+#     [4]   294 CAGGTGCAGCTGCAGGAGTCG...GCCGTGTATTACTGTGCGAGA KJBA01000004.1
+#     [5]   294 CAGGTGCAGCTGCAGGAGTCG...GCCGTGTATTACTGTGCGAGA KJBA01000005.1
 #     ...   ... ...
-# [33460]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
-# [33461]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
-# [33462]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
-# [33463]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
-# [33464]   293 CAGGTGCAGCTGCAGGAGTCGGGCCCAGGACT...CGGACACGGCCGTGTATTACTGTGCGAGGGA
+# [33460]   293 CAGGTGCAGCTGCAGGAGTCG...CGTGTATTACTGTGCGAGGGA KJBA01033460.1
+# [33461]   293 CAGGTGCAGCTGCAGGAGTCG...CGTGTATTACTGTGCGAGGGA KJBA01033461.1
+# [33462]   293 CAGGTGCAGCTGCAGGAGTCG...CGTGTATTACTGTGCGAGGGA KJBA01033462.1
+# [33463]   293 CAGGTGCAGCTGCAGGAGTCG...CGTGTATTACTGTGCGAGGGA KJBA01033463.1
+# [33464]   293 CAGGTGCAGCTGCAGGAGTCG...CGTGTATTACTGTGCGAGGGA KJBA01033464.1
 ```
 
 Note that the above can also be obtained with `extract_sequence_region()`, a convenience function
@@ -434,7 +486,7 @@ igblast_organisms:   human, mouse, rabbit, rat, rhesus_monkey
 > sessionInfo()
 R version 4.6.1 (2026-06-24)
 Platform: x86_64-pc-linux-gnu
-Running under: Ubuntu 24.04.4 LTS
+Running under: Ubuntu 26.04.1 LTS
 
 Matrix products: default
 BLAS:   /home/hpages/R/R-4.6.1/lib/libRblas.so 
@@ -452,25 +504,25 @@ time zone: America/Los_Angeles
 tzcode source: system (glibc)
 
 attached base packages:
-[1] stats4    stats     graphics  grDevices utils     datasets  methods  
-[8] base     
+[1] parallel  stats4    stats     graphics  grDevices utils     datasets 
+[8] methods   base     
 
 other attached packages:
- [1] dplyr_1.2.1          matrixStats_1.5.0    igblastr_1.3.19     
- [4] tibble_3.3.1         Biostrings_2.81.6    Seqinfo_1.3.0       
- [7] XVector_0.53.0       IRanges_2.47.2       S4Vectors_0.51.7    
-[10] BiocGenerics_0.59.12 generics_0.1.4      
+ [1] dplyr_1.2.1         matrixStats_1.5.0   igblastr_1.4.1     
+ [4] tibble_3.3.1        Biostrings_2.82.0   Seqinfo_1.4.0      
+ [7] XVector_0.54.0      IRanges_2.48.0      S4Vectors_0.52.0   
+[10] BiocGenerics_0.60.0 generics_0.1.4     
 
 loaded via a namespace (and not attached):
- [1] crayon_1.5.3        vctrs_0.7.3         httr_1.4.8         
- [4] cli_3.6.6           rlang_1.3.0         UCSC.utils_1.9.0   
+ [1] crayon_1.5.3        vctrs_0.7.3         httr_1.4.9         
+ [4] cli_3.6.6           rlang_1.3.0         UCSC.utils_1.10.0  
  [7] jsonlite_2.0.0      xtable_1.8-8        glue_1.8.1         
-[10] GenomeInfoDb_1.49.1 lifecycle_1.0.5     compiler_4.6.1     
-[13] rvest_1.0.5         pkgconfig_2.0.3     R.oo_1.27.1        
-[16] R.utils_2.13.0      R6_2.6.1            tidyselect_1.2.1   
-[19] utf8_1.2.6          pillar_1.11.1       curl_7.1.0         
-[22] magrittr_2.0.5      R.methodsS3_1.8.2   tools_4.6.1        
-[25] xml2_1.6.0         
+[10] selectr_0.8-1       GenomeInfoDb_1.50.0 lifecycle_1.0.5    
+[13] compiler_4.6.1      rvest_1.0.5         pkgconfig_2.0.3    
+[16] R.oo_1.27.1         R.utils_2.13.0      R6_2.6.1           
+[19] tidyselect_1.2.1    utf8_1.2.6          pillar_1.11.1      
+[22] curl_8.2.0          magrittr_2.0.5      R.methodsS3_1.8.2  
+[25] tools_4.6.1         xml2_1.6.0         
 ```
 
 ## References
