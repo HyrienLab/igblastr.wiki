@@ -1,4 +1,7 @@
+# Welcome to the igblastr wiki!
 
+[<img src="https://bioconductor.org/images/logo/jpg/bioconductor_logo_rgb.jpg" width="160" align="right"/>](https://bioconductor.org/)
+**igblastr** in an R/Bioconductor package developed at the [Hyrien Lab](https://research.fredhutch.org/hyrien/en.html) that provides functions to conveniently install and use a local IgBLAST installation from within R.
 
 <!-- TOC_START -->
 ## Table of Contents
@@ -8,5 +11,4 @@
 - [IgBLAST auxiliary data incongruences](IgBLAST-auxiliary-data-incongruences)
 - [Kymouse BCR sequence analysis from KyDab project Influenza #1](Kymouse-BCR-sequence-analysis-from-KyDab-project-Influenza-#1)
 - [List of organisms supported by igblastr](List-of-organisms-supported-by-igblastr)
-- [Welcome to the igblastr wiki!](Welcome-to-the-igblastr-wiki!)
 <!-- TOC_END -->
