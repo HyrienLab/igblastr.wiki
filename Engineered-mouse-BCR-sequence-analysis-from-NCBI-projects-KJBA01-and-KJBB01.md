@@ -507,25 +507,23 @@ time zone: America/Los_Angeles
 tzcode source: system (glibc)
 
 attached base packages:
-[1] parallel  stats4    stats     graphics  grDevices utils     datasets 
-[8] methods   base     
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
 
 other attached packages:
- [1] dplyr_1.2.1         matrixStats_1.5.0   igblastr_1.4.1     
- [4] tibble_3.3.1        Biostrings_2.82.0   Seqinfo_1.4.0      
- [7] XVector_0.54.0      IRanges_2.48.0      S4Vectors_0.52.0   
-[10] BiocGenerics_0.60.0 generics_0.1.4     
+[1] igblastr_1.4.3      tibble_3.3.1        Biostrings_2.82.0  
+[4] Seqinfo_1.4.0       XVector_0.54.0      IRanges_2.48.0     
+[7] S4Vectors_0.52.1    BiocGenerics_0.60.1 generics_0.1.4     
 
 loaded via a namespace (and not attached):
- [1] crayon_1.5.3        vctrs_0.7.3         httr_1.4.9         
+ [1] crayon_1.5.3        vctrs_0.7.4         httr_1.4.9         
  [4] cli_3.6.6           rlang_1.3.0         UCSC.utils_1.10.0  
  [7] jsonlite_2.0.0      xtable_1.8-8        glue_1.8.1         
-[10] selectr_0.8-1       GenomeInfoDb_1.50.0 lifecycle_1.0.5    
-[13] compiler_4.6.1      rvest_1.0.5         pkgconfig_2.0.3    
-[16] R.oo_1.27.1         R.utils_2.13.0      R6_2.6.1           
-[19] tidyselect_1.2.1    utf8_1.2.6          pillar_1.11.1      
-[22] curl_8.2.0          magrittr_2.0.5      R.methodsS3_1.8.2  
-[25] tools_4.6.1         xml2_1.6.0         
+[10] GenomeInfoDb_1.50.0 lifecycle_1.0.5     compiler_4.6.1     
+[13] rvest_1.0.5         pkgconfig_2.0.3     R.oo_1.27.1        
+[16] R.utils_2.13.0      R6_2.6.1            pillar_1.11.1      
+[19] curl_8.3.0          magrittr_2.0.5      R.methodsS3_1.8.2  
+[22] tools_4.6.1         xml2_1.6.0         
 ```
 
 ## References
