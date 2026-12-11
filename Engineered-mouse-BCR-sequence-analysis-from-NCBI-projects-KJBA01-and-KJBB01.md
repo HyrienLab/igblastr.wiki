@@ -117,23 +117,26 @@ All the V allele names in a germline db can be obtained with:
 ```r
 all_V_allele_names <- names(load_germline_sequences(db_name, region_types="V"))
 
-length(all_V_allele_names)
-# [1] 563
+extract_suffix <- function(x) {nc <- nchar(x); factor(substr(x, nc-2, nc), levels=c("_Hs", "_Mm"))}
 
-head(all_V_allele_names)
-# [1] "IGHV1-18*01_Hs" "IGHV1-18*03_Hs" "IGHV1-18*04_Hs" "IGHV1-2*02_Hs" 
-# [5] "IGHV1-2*04_Hs"  "IGHV1-2*05_Hs" 
-
-tail(all_V_allele_names)
-# [1] "IGLV8-61*01_Hs"   "IGLV8-61*02_Hs"   "IGLV9-49*01_Hs"   "IGLV0-DXAF*00_Mm"
-# [5] "IGLV0-TXCK*00_Mm" "IGLV0-ZZ4C*00_Mm"
+table(extract_suffix(all_V_allele_names))
+# _Hs _Mm 
+# 367 196
 ```
 
-To construct our restriction list, we use a regular expression that specifically matches the
-allele names associated with human genes IGHV1-2, IGHV3-15, and IGHV4-4. This approach assumes
-that all human V allele names are of the form `<GENE ID>*<ALLELE NUMBER>_Hs`:
+Before we construct our restriction list, we define a little helper function:
 ```r
-restricted_V_allele_names <- grep("^IGHV(1-2|3-15|4-4)\\*.*_Hs$", all_V_allele_names, value=TRUE)
+## A simple helper function to select alleles that belong to the specified gene segments.
+select_gene_segments <- function(allele_names, gene_segments)
+{
+    allele_names[allele2genesegment(allele_names) %in% gene_segments]
+}
+```
+
+Let's use our helper function above to select the allele names associated with human gene segments IGHV1-2, IGHV3-15, and IGHV4-4:
+```r
+gene_segments_of_interest <- c("IGHV1-2", "IGHV3-15", "IGHV4-4")
+restricted_V_allele_names <- select_gene_segments(all_V_allele_names, gene_segments_of_interest)
 restricted_V_allele_names
 #  [1] "IGHV1-2*02_Hs"  "IGHV1-2*04_Hs"  "IGHV1-2*05_Hs"  "IGHV1-2*06_Hs" 
 #  [5] "IGHV1-2*07_Hs"  "IGHV3-15*01_Hs" "IGHV3-15*07_Hs" "IGHV4-4*01_Hs" 
@@ -141,7 +144,7 @@ restricted_V_allele_names
 # [13] "IGHV4-4*09_Hs"  "IGHV4-4*10_Hs"
 ```
 
-Then we add all the mouse V allele names to the list:
+Then we complete our restriction list by adding all the mouse V allele names to it:
 ```r
 restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
 ```
