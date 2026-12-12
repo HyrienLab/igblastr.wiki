@@ -172,7 +172,8 @@ table(AIRR_light_df$locus)
 # 32962   502 
 ```
 
-N.B.: The timings above are on a Dell XPS 15 laptop with 20 cores running Linux Ubuntu 26.04.
+N.B.: The timings above are on a Dell XPS 15 laptop with 20 cores and
+32 GB of RAM running Linux Ubuntu 26.04.
 
 
 ## 4. Working with the AIRR-formatted tibble returned by igblastn()
