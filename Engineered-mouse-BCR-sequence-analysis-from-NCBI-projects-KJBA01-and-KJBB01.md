@@ -107,7 +107,7 @@ the _germline database_ to a set of allele names supplied by the user. This feat
 via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Each of these arguments can take a list
 of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
 
-We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy chain sequences)
+We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy-chain sequences)
 to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search.
 
 To achieve this, we first need to construct a character vector that contains all the allele names associated with
@@ -149,8 +149,8 @@ Then we complete our restriction list by adding all the mouse V allele names to 
 restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
 ```
 
-We're going to use `restricted_V_allele_names` in the next section when we analyze the heavy chain
-sequences.
+We're going to use `restricted_V_allele_names` in the next section when
+we analyze the heavy-chain sequences.
 
 ### Call igblastn() on the sequences to analyze
 
@@ -313,9 +313,9 @@ table(extract_suffix(AIRR_heavy_df$j_call))
 # 33462     2 
 
 ```
-Almost all heavy-chain sequences align to human V and J alleles. Most also
-align to human D alleles, with only a small fraction (about 0.2%) aligning to
-mouse D alleles instead.
+Almost all heavy chains map to human V and J genes. Most also map to human
+D genes, with only a small fraction (about 0.2%) that map to mouse D genes
+instead.
 
 #### In `AIRR_light_df`
 
@@ -329,7 +329,7 @@ table(extract_suffix(AIRR_light_df$j_call))
 #  6947 26517
 ```
 
-Only about 20% of light-chain sequences align to human V and J alleles.
+Only about 20% of light chains map to human V and J genes.
 
 Now looking at the human/mouse assignment distribution per light-chain locus:
 ```r
@@ -337,17 +337,59 @@ table(AIRR_light_df$locus, extract_suffix(AIRR_light_df$v_call))
 #         _Hs   _Mm
 #   IGK  6949 26013
 #   IGL     0   502
+```
+All lambda chains and ~79% of kappa chains map to mouse V genes.
 
+```r
 table(AIRR_light_df$locus, extract_suffix(AIRR_light_df$j_call))
 #         _Hs   _Mm
 #   IGK  6947 26015
 #   IGL     0   502
 ```
+All lambda chains and ~79% of kappa chains map to mouse J genes.
+
+```r
+table(v_call=extract_suffix(AIRR_light_df$v_call),
+      j_call=extract_suffix(AIRR_light_df$j_call),
+      AIRR_light_df$locus)
+# , ,  = IGK
+#
+#       j_call
+# v_call   _Hs   _Mm
+#    _Hs  6946     3
+#    _Mm     1 26012
+#
+# , ,  = IGL
+#
+#       j_call
+# v_call   _Hs   _Mm
+#    _Hs     0     0
+#    _Mm     0   502
+```
+V- and J-gene assignments originated from the same species for each
+light chain sequence (except for 4 kappa chain sequences).
 
 
 ## 5. Precursor classification and knock-in status
 
-We can examine the BCR data set of Xie et al. (2025), introduced above, in finer detail. Our aim is to assign a knock-in status to each of the 33,464 paired heavy/light-chain sequences. These sequences derive from engineered naive B cells carrying a pre-recombined human VDJ heavy chain encoding a bnAb precursor, which subsequently underwent affinity maturation. Each knocked-in heavy chain belongs to one of four bnAb classes: BG18, PCT64, VRC01, or 10E8. VRC01-class cells also carry a knocked-in human light chain; PCT64-class cells may or may not (they are a mixture); BG18- and 10E8-class cells retain the endogenous mouse light chain. Xie et al. report that all animals were heterozygous for the knock-ins. CLK09 mice, for example, therefore carry the human heavy and light chains on one allele at each locus, retaining a wild-type IGH allele, a wild-type IGK allele, and both IGL loci intact. We therefore define knock-in status as the pair (bnAb class, light-chain organism) and determine it in two steps: (1) assign each heavy chain to the bnAb class whose precursor sequence lies at the smallest Levenshtein (edit) distance; and (2) assign the light-chain organism from its V-gene call, obtained by aligning to a combined human and mouse germline database with igblastr.
+We can examine the BCR data set of Xie et al. (2025), introduced above, in
+finer detail. Our aim is to assign a knock-in status to each of the 33,464
+paired heavy/light-chain sequences. These sequences derive from engineered
+naive B cells carrying a pre-recombined human VDJ heavy chain encoding a
+bnAb precursor, which subsequently underwent affinity maturation.
+Each knocked-in heavy chain belongs to one of four bnAb classes: BG18,
+PCT64, VRC01, or 10E8. VRC01-class cells also carry a knocked-in human
+light chain; PCT64-class cells may or may not (they are a mixture);
+BG18- and 10E8-class cells retain the endogenous mouse light chain.
+Xie et al. report that all animals were heterozygous for the knock-ins.
+CLK09 mice, for example, therefore carry the human heavy and light chains
+on one allele at each locus, retaining a wild-type IGH allele, a wild-type
+IGK allele, and both IGL loci intact. We therefore define knock-in status
+as the pair (bnAb class, light-chain organism) and determine it in two steps:
+(1) assign each heavy chain to the bnAb class whose precursor sequence lies
+at the smallest Levenshtein (edit) distance; and (2) assign the light-chain
+organism from its V-gene call, obtained by aligning to a combined human and
+mouse germline database with igblastr.
 
 1. Precursor reference sequences (heavy chain only):
 
@@ -369,7 +411,8 @@ We can examine the BCR data set of Xie et al. (2025), introduced above, in finer
 
 2. Levenshtein distances (heavy chain only):
 
-   We're going to classify based on min Levenshtein distance to precursor reference sequences.
+   We're going to classify based on min Levenshtein distance to precursor
+   reference sequences.
 
    Compute the matrix of Levenshtein distances:
    ```r
@@ -382,9 +425,11 @@ We can examine the BCR data set of Xie et al. (2025), introduced above, in finer
 
    levmat <- adist(AIRR_heavy_df$sequence_aa, precursor_ref_sequences)
    ```
-   Note that the `stringdist()` function from package **stringdist** provides a more efficient alternative to `adist()`.
+   Note that the `stringdist()` function from package **stringdist**
+   provides a more efficient alternative to `adist()`.
 
-   `levmat` is a matrix with one row per heavy BCR sequence and one column per precursor reference sequence:
+   `levmat` is a matrix with one row per heavy BCR sequence and one
+   column per precursor reference sequence:
    ```r
    dim(levmat)
    # [1] 33464     4
