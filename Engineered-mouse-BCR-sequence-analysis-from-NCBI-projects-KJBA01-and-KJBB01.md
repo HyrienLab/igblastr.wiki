@@ -9,10 +9,10 @@ Here, we demonstrate this workflow on 33,464 paired heavy- and light-chain BCR s
 These sequences came from Xie et al. (2025):
 four humanized knock-in mouse strains expressing germline or near-germline precursors of four HIV-1 broadly neutralizing antibody (bnAb) classes targeting distinct epitopes on the envelope glycoprotein (Env) trimer—BG18 (V3-glycan), PCT64 (V2-apex), VRC01 (CD4-binding site), and 10E8 (membrane-proximal external region)—were engineered with pre-rearranged human heavy-chain sequences alongside either human knock-in or endogenous mouse light chains. B cells from all four strains were co-transferred at low precursor frequency into CD45.1 recipients primed with the cognate germline-targeting immunogens, and antigen-specific CD45.2 cells were recovered after germinal-center entry and affinity maturation. Single-cell B cell receptor (BCR) sequencing generated the paired heavy- and light-chain variable-region sequences deposited in GenBank (paired by record order across KJBA01 and KJBB01).
 
-Below, we build a hybrid human–mouse germline library and use igblastn() to determine which V and J genes originate from human knock-ins versus endogenous mouse loci.
+Below, we build a hybrid human–mouse germline library and use igblastn() to annotate these mixed-species BCR sequences.
 
 
-## 2. Fetch the BCR sequences to analyze
+## 2. Fetch the BCR sequences to annotate
 
 ```r
 library(Biostrings)
@@ -65,9 +65,9 @@ list_germline_dbs()
 ```
 
 For this analysis, we create a hybrid _germline database_ by combining
-_germline databases_ from human and mouse C57BL/6J. Note that allele names are not
-unique across species, so we add suffixes to the human and mouse allele names
-to avoid name clashes (e.g., `IGHV2-5*01_Hs` vs. `IGHV2-5*01_Mm`):
+_germline databases_ from human and mouse C57BL/6J. Since allele names are not
+unique across species, we add suffixes to the human and mouse allele names
+to distinguish homologous gene segment and allele names (e.g., `IGHV2-5*01_Hs` vs. `IGHV2-5*01_Mm`):
 ```r
 db_name1 <- "_OGRDB.human.IGH+IGK+IGL.202605"
 db_name2 <- "_OGRDB.mouse.C57BL_6J.IGH+IGK+IGL.202410"
@@ -103,14 +103,14 @@ Consequently, we will not use any C-region database for this analysis.
 ### Restrict IgBLAST search to a subset of germline gene segments
 
 The `igblastn` _standalone executable_ in standard IgBLAST allows restricting the search of
-the _germline database_ to a set of allele names supplied by the user. This feature is also available in **igblastr**
+the _germline database_ to a set of user-supplied allele names. This feature is also available in **igblastr**
 via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Each of these arguments can take a list
 of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
 
 We will use this functionality to restrict the annotation of the BCR sequences from project KJBA01 (heavy-chain sequences)
-to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search.
+to the heavy-chain human gene segments IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all heavy-chain mouse V gene segments in the search.
 
-To do this, we first need to construct a character vector that contains the allele names associated with the
+To do this, we first construct a character vector that contains the allele names associated with the
 human gene segments IGHV1-2, IGHV3-15, and IGHV4-4, together with the mouse V allele names.
 
 All V allele names in a germline db can be obtained with:
