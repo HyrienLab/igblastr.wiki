@@ -1,7 +1,7 @@
 # Welcome to the igblastr wiki!
 
 [<img src="https://bioconductor.org/images/logo/jpg/bioconductor_logo_rgb.jpg" width="160" align="right"/>](https://bioconductor.org/)
-**igblastr** in an R/Bioconductor package developed at the [Hyrien Lab](https://research.fredhutch.org/hyrien/en.html) that integrates automated germline database and metadata management with reproducible local IgBLAST-based annotation of B-cell receptor (BCR) and T-cell receptor (TCR) sequence annotation within R.
+**igblastr** in an R/Bioconductor package developed by the [Hyrien Lab](https://research.fredhutch.org/hyrien/en.html) that integrates automated germline database and metadata management with reproducible local IgBLAST-based annotation of B-cell receptor (BCR) and T-cell receptor (TCR) sequences within R.
 
 <!-- TOC_START -->
 ## Table of Contents
