@@ -97,23 +97,23 @@ list_germline_dbs()
 #  comb.OGRDB.human+mouse.IGH+IGK+IGL          563 39 45    TRUE    TRUE *
 ```
 
-Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions
-so we're not using any C-region database for this analysis.
+Note that the BCR sequences from NCBI projects KJBA01 and KJBB01 are not long enough to reach into the C regions.
+Consequently, we will not use any C-region database for this analysis.
 
-### Restrict IgBLAST search to a subset of germline genes
+### Restrict IgBLAST search to a subset of germline gene segments
 
-The `igblastn` _standalone executable_ in standard IgBLAST allows one to restrict the search of
+The `igblastn` _standalone executable_ in standard IgBLAST allows restricting the search of
 the _germline database_ to a set of allele names supplied by the user. This feature is also available in **igblastr**
 via the `germline_db_[VDJ]_seqidlist` arguments of the `igblastn()` function. Each of these arguments can take a list
 of allele names supplied either as a character vector or as the path to a file containing one allele name per line.
 
-We're going to use this feature to restrict the analysis of the BCR sequences from project KJBA01 (heavy-chain sequences)
+We will use this functionality to restrict the annotation of the BCR sequences from project KJBA01 (heavy-chain sequences)
 to human genes IGHV1-2, IGHV3-15, and IGHV4-4, while keeping all mouse V genes in the search.
 
-To achieve this, we first need to construct a character vector that contains all the allele names associated with
-human genes IGHV1-2, IGHV3-15, and IGHV4-4, together with all the mouse V allele names.
+To do this, we first need to construct a character vector that contains the allele names associated with the
+human gene segments IGHV1-2, IGHV3-15, and IGHV4-4, together with the mouse V allele names.
 
-All the V allele names in a germline db can be obtained with:
+All V allele names in a germline db can be obtained with:
 ```r
 all_V_allele_names <- names(load_germline_sequences(db_name, region_types="V"))
 
@@ -124,7 +124,7 @@ table(extract_suffix(all_V_allele_names))
 # 367 196
 ```
 
-Before we construct our restriction list, we define a little helper function:
+Before constructing a restriction list, we define the following helper function:
 ```r
 ## A simple helper function to select alleles that belong to the specified gene segments.
 select_gene_segments <- function(allele_names, gene_segments)
@@ -133,7 +133,7 @@ select_gene_segments <- function(allele_names, gene_segments)
 }
 ```
 
-Let's use our helper function above to select the allele names associated with human gene segments IGHV1-2, IGHV3-15, and IGHV4-4:
+We next use this helper function to select the allele names associated with human gene segments IGHV1-2, IGHV3-15, and IGHV4-4:
 ```r
 gene_segments_of_interest <- c("IGHV1-2", "IGHV3-15", "IGHV4-4")
 restricted_V_allele_names <- select_gene_segments(all_V_allele_names, gene_segments_of_interest)
@@ -144,13 +144,13 @@ restricted_V_allele_names
 # [13] "IGHV4-4*09_Hs"  "IGHV4-4*10_Hs"
 ```
 
-Then we complete our restriction list by adding all the mouse V allele names to it:
+Then we complete our restriction list by adding the mouse V allele names to it:
 ```r
 restricted_V_allele_names <- c(restricted_V_allele_names, grep("_Mm$", all_V_allele_names, value=TRUE))
 ```
 
-We're going to use `restricted_V_allele_names` in the next section when
-we analyze the heavy-chain sequences.
+We will use `restricted_V_allele_names` in the next section when
+annotating the heavy-chain sequences.
 
 ### Call igblastn() on the sequences to analyze
 
@@ -209,7 +209,7 @@ AIRR_heavy_df
 ```
 
 They have so many columns that it would be beyond the scope of this document to cover them all.
-So in the next section we'll just show a simple example that hopefully illustrates the kind of
+In the next section, we will just show a simple example that illustrates the type of
 data extraction that can be performed.
 
 ### 4.2 A simple example
